@@ -1,0 +1,64 @@
+{
+  "date":"2026-12-27",
+  "source":"Europe PMC + arXiv",
+  "counts":{
+    "ad":{
+      "query":"TITLE_ABS:alzheimer* AND (TITLE_ABS:\"machine learning\" OR TITLE_ABS:\"deep learning\" OR TITLE_ABS:\"artificial intelligence\" OR TITLE_ABS:\"large language model\" OR TITLE_ABS:\"neural network\" OR TITLE_ABS:\"natural language processing\")",
+      "hits":7453,
+      "retrieved":7453,
+      "excluded":49,
+      "merged":4,
+      "added":7400
+    },
+    "lm":{
+      "query":"(TITLE_ABS:alzheimer* OR TITLE_ABS:dementia) AND (TITLE_ABS:\"large language model\" OR TITLE_ABS:\"large language models\" OR TITLE_ABS:LLM OR TITLE_ABS:LLMs OR TITLE_ABS:ChatGPT OR TITLE_ABS:\"foundation model\" OR TITLE_ABS:\"foundation models\" OR TITLE_ABS:agentic OR TITLE_ABS:\"multi-agent\")",
+      "hits":445,
+      "retrieved":445,
+      "excluded":0,
+      "merged":142,
+      "added":303
+    },
+    "extended":{
+      "query":"TITLE_ABS:alzheimer* AND (TITLE_ABS:\"neural networks\" OR TITLE_ABS:\"convolutional neural network\" OR TITLE_ABS:\"vision transformer\" OR TITLE_ABS:\"random forest\" OR TITLE_ABS:\"support vector machine\" OR TITLE_ABS:\"graph neural network\" OR TITLE_ABS:\"self-supervised learning\" OR TITLE_ABS:\"federated learning\" OR TITLE_ABS:\"representation learning\" OR TITLE_ABS:\"generative AI\" OR TITLE_ABS:\"reinforcement learning\" OR TITLE_ABS:\"multimodal learning\" OR TITLE_ABS:\"transfer learning\" OR TITLE_ABS:\"computer-aided diagnosis\" OR TITLE_ABS:\"computer vision\")",
+      "hits":3912,
+      "retrieved":3912,
+      "excluded":26,
+      "merged":2372,
+      "added":1514
+    },
+    "agent":{
+      "query":"(TITLE_ABS:alzheimer* OR TITLE_ABS:dementia OR TITLE_ABS:\"mild cognitive impairment\") AND (TITLE_ABS:\"generative AI\" OR TITLE_ABS:\"vision language model\" OR TITLE_ABS:\"generative artificial intelligence\" OR TITLE_ABS:\"retrieval augmented generation\" OR TITLE_ABS:\"GPT-4\" OR TITLE_ABS:\"conversational agent\" OR TITLE_ABS:\"AI agent\" OR TITLE_ABS:\"language model\" OR TITLE_ABS:\"language models\" OR TITLE_ABS:\"foundation model\" OR TITLE_ABS:\"multiagent\" OR TITLE_ABS:\"chatbot\" OR TITLE_ABS:\"AI agents\")",
+      "hits":526,
+      "retrieved":526,
+      "excluded":0,
+      "merged":410,
+      "added":116
+    },
+    "ax":{
+      "query":"(ti:alzheimer OR ti:dementia) AND (all:\"machine learning\" OR all:\"deep learning\" OR all:\"artificial intelligence\" OR all:\"neural\" OR all:\"transformer\" OR all:agent OR all:agents OR all:agentic OR all:LLM OR all:\"language model\" OR all:\"foundation model\")",
+      "hits":911,
+      "retrieved":911,
+      "excluded":1,
+      "merged":0,
+      "added":910
+    },
+    "axlm":{
+      "query":"(ti:alzheimer OR ti:dementia) AND (all:agent OR all:agents OR all:agentic OR all:LLM OR all:\"language model\" OR all:\"foundation model\")",
+      "hits":152,
+      "retrieved":152,
+      "excluded":0,
+      "merged":152,
+      "added":0
+    }
+  },
+  "total":10243,
+  "focused":785,
+  "exclusions":{
+    "通知或勘误条目":25,
+    "撤回或撤稿标记":29,
+    "日期或字段":3,
+    "预印本撤回标记":1
+  },
+  "first":"1988-03-01",
+  "latest":"2026-12-24"
+}

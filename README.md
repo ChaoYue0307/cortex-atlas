@@ -1,0 +1,43 @@
+# Cortex Atlas · 阿尔茨海默病 AI 研究图谱
+
+[GitHub](https://github.com/ChaoYue0307/cortex-atlas) · [研究网站](https://cortex-atlas-ad.chaoyue0307.chatgpt.site/) · [在线试答](https://cortex-atlas-ad.chaoyue0307.chatgpt.site/#pilot) · [研究路线](docs/Agenda.md) · [检索和核查说明](docs/Methods.md) · [每周核查](docs/Weekly.md) · [更新记录](https://cortex-atlas-ad.chaoyue0307.chatgpt.site/#updates)
+
+截至 2026 年 12 月 27 日的中文研究索引。适合寻找相关工作、选择可申请的数据、识别评测缺口和起草实验方案。包含相关痴呆与轻度认知障碍研究，务必按结局区分。此版本是一份有明确检索边界的研究快照，未逐篇完成全文系统综述或独立临床评审。
+
+| 内容 | 范围 | 入口 |
+|---|---|---|
+| 大模型与 Agent | 70 项，涵盖基础模型、科研与临床智能体、推理及关键对照，已计入精选文献 | [专题](https://cortex-atlas-ad.chaoyue0307.chatgpt.site/#focus) |
+| 精选文献 | 118 篇，其中 36 篇按预印本版本解读。含临床试验、规范等参照资料 | [解读](docs/Papers.md) · [BibTeX](dist/references.bib) |
+| 数据资源 | 34 项，含队列、语料、门户及挑战数据，来源可能重叠 | [目录](docs/Datasets.md) |
+| 基准与评测方案 | 32 项，区分历史赛事、论文评测、未完成项目 | [目录](docs/Benchmarks.md) |
+| 研究提案 | 16 项，每项附先例、实验设计、对照、指标和停止条件 | [全文](docs/Proposals.md) |
+| 原始候选 | 10,243 条来自 Europe PMC 与 arXiv 的题录，含 785 条语言模型等相关检索命中 | [记录](dist/data/candidates.json) · [检索式](dist/data/search.json) |
+| EvidenceShift-AD | 12 篇公开文献，6 组配对问题，12 个判断 | [评分器说明](prototype/README.md) · [扩大评测的方案](docs/Protocol.md) |
+
+## 三个最值得先验证的问题
+
+1. **证据更新**　新试验与旧观察研究涉及不同人群或终点时，模型能准确更新一条判断，同时保留另一条吗？仓库已包含可离线运行的原型。
+2. **研究可行性**　将同一项研究所需的关键时间信息隐藏，智能体能否发现数据已不足以验证原假设？同时评价不当结论和过度拒答。
+3. **照护记忆**　当事人撤回同意后，系统能否停止相关动作，又保留其他被允许的协助？第一阶段只用虚构事件和模拟工具。
+
+这些是待验证的研究提案。最近研究可能已经覆盖部分设计，正式立项前应重跑检索并核查新版本。
+
+## 本地运行
+
+需要 Python 3.10 或更高版本。网站与离线评分示例无需外部 API、模型权重或患者数据。用 `git clone https://github.com/ChaoYue0307/cortex-atlas.git` 克隆，或进入解压后的项目目录。也可从下载的 Git 文件运行 `git clone Cortex-Atlas.bundle cortex-atlas` 后进入新目录。
+
+```bash
+python3 -B prototype/demo.py
+python3 -B -m unittest discover -s tests -v
+python3 -B -m unittest discover -s prototype -v
+python3 tools/derive.py
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
+
+浏览器打开 http://127.0.0.1:8080/ 。从源码运行时，若需生成网页内的自下载文件，安装 Git 后运行 `python3 tools/release.py`。发布包不递归包含自身。
+
+## 维护和引用
+
+编辑 `dist/data/` 下的精选数据，更新题目时同步编辑 `prototype/` 和 `docs/Teaching-notes.json`。运行 `tools/derive.py` 重建 Markdown、BibTeX 和网页试答。检索脚本单独更新候选层，不自动改动研究结论。详细步骤见 [Methods.md](docs/Methods.md)。
+
+学术引用请回到论文原文，核实作者顺序、最终版本、发表年份、卷期页码与更正。BibTeX 供初步导入，题录服务可能简写姓名或截断合作组。文献与数据的权利、授权和再分发条件由各自来源规定。本项目只提供导航、研究性分析与公开书目信息，未授予任何受限数据权限。网页脑图是生成式插画。所有示例均不构成临床评估或医疗建议。

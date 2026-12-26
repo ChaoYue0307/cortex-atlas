@@ -1,0 +1,576 @@
+[
+  {
+    "id": "adni",
+    "name": "ADNI",
+    "region": "美国、加拿大",
+    "modalities": [
+      "MRI",
+      "PET",
+      "Clinical",
+      "Cognition",
+      "CSF",
+      "Blood",
+      "Genetics"
+    ],
+    "access": "提交研究申请并签署使用协议",
+    "scope": "把重复访视、认知量表、影像和体液指标按时间对齐，可预测临床转归或未来认知变化。",
+    "caveat": "不同阶段的入组条件和测量项目会变。按人切分，并核对衍生表是否含未来信息。",
+    "url": "https://adni.loni.usc.edu/data-samples/adni-data/",
+    "source": "ADNI Data",
+    "type": "队列"
+  },
+  {
+    "id": "nacc",
+    "name": "NACC · UDS / NP",
+    "region": "美国",
+    "modalities": [
+      "Clinical",
+      "Cognition",
+      "Pathology",
+      "MRI",
+      "PET",
+      "CSF"
+    ],
+    "access": "向 NACC 申请相应数据文件",
+    "scope": "美国多家阿尔茨海默病研究中心的统一随访数据，部分受试者有尸检、影像或体液信息，适合研究混合病理。",
+    "caveat": "尸检仅覆盖子样本。按中心外推时应考虑诊断标准变化、表单版本和转诊偏差。",
+    "url": "https://www.naccdata.org/data-request-process/",
+    "source": "NACC Data Request Process",
+    "type": "数据门户"
+  },
+  {
+    "id": "oasis3",
+    "name": "OASIS-3",
+    "region": "美国",
+    "modalities": [
+      "MRI",
+      "PET",
+      "Clinical",
+      "Cognition"
+    ],
+    "access": "提交研究说明并注册 NITRC",
+    "scope": "纵向衰老及认知变化研究中的 MRI、PET 与临床评估，可检验跨扫描仪、跨时间的影像模型。",
+    "caveat": "影像与临床评估可能不同日。事先固定配对时间窗，并区分同一受试者的重复扫描。",
+    "url": "https://sites.wustl.edu/oasisbrains/home/oasis-3/",
+    "source": "OASIS-3 · Washington University in St. Louis",
+    "type": "队列"
+  },
+  {
+    "id": "aibl",
+    "name": "AIBL · Australian ADNI",
+    "region": "澳大利亚",
+    "modalities": [
+      "MRI",
+      "PET",
+      "Clinical",
+      "Cognition"
+    ],
+    "access": "经 LONI IDA 单独申请 AIBL",
+    "scope": "公开说明的共享子集聚焦具备 PET 与磁共振影像的参与者，适合检验北美影像模型的海外表现。",
+    "caveat": "共享子集不覆盖整个 AIBL。外部验证前核对示踪剂、访视间隔与诊断口径。",
+    "url": "https://data.aibl.org.au/adni/",
+    "source": "AIBL Study ADNI Data",
+    "type": "队列"
+  },
+  {
+    "id": "jadni",
+    "name": "J-ADNI · JGAD000051",
+    "region": "日本",
+    "modalities": [
+      "MRI",
+      "PET",
+      "Cognition",
+      "CSF",
+      "Blood",
+      "Genetics"
+    ],
+    "access": "日本 JGA 受控访问（Type I）",
+    "scope": "结合结构 MRI、FDG 与淀粉样蛋白 PET、量表、脑脊液和血液检查，可用于日本队列外部验证。",
+    "caveat": "量表经过本地化。不可假设与北美 ADNI 的字段、阈值及随访时点完全一致。",
+    "url": "https://humandbs-production.ddbj.nig.ac.jp/en/dataset/JGAD000051",
+    "source": "HumanDBs · JGAD000051",
+    "type": "队列"
+  },
+  {
+    "id": "preventad",
+    "name": "PREVENT-AD",
+    "region": "加拿大",
+    "modalities": [
+      "MRI",
+      "fMRI",
+      "PET",
+      "Cognition",
+      "CSF",
+      "Blood",
+      "Genetics"
+    ],
+    "access": "部分 MRI 开放，完整数据需申请账户",
+    "scope": "提供临床前研究的影像、神经心理、生活方式、遗传及体液数据，适合研究早期变化与多模态缺失。",
+    "caveat": "开放 MRI 子集覆盖的年份和变量少于研究者数据库。先确认能否获得配对结局。",
+    "url": "https://www.centre-stopad.com/en/data/",
+    "source": "Centre StoP-AD · Canadian Alzheimer Platform",
+    "type": "队列"
+  },
+  {
+    "id": "dian",
+    "name": "DIAN Observational Study",
+    "region": "跨国",
+    "modalities": [
+      "Clinical",
+      "Cognition",
+      "MRI",
+      "PET",
+      "CSF",
+      "Blood",
+      "Genetics"
+    ],
+    "access": "提交方案并经项目组审批",
+    "scope": "显性遗传性阿尔茨海默病家系的观察研究，可分析症状出现前后的影像、体液与认知轨迹。",
+    "caveat": "按家系划分训练与测试。遗传性发病时间规律不能直接套用于散发性晚发病例。",
+    "url": "https://dian.wustl.edu/for-investigators/dian-observational-study-investigator-resources/data-and-biospecimens-available-for-request/",
+    "source": "DIAN · Data/Biospecimens Available for Request",
+    "type": "队列"
+  },
+  {
+    "id": "habshd",
+    "name": "HABS-HD",
+    "region": "美国",
+    "modalities": [
+      "MRI",
+      "Cognition",
+      "Blood",
+      "Clinical"
+    ],
+    "access": "经 LONI 提交申请并遵循 DUA",
+    "scope": "得克萨斯州社区多族群纵向研究，包含记忆测验、体能检查、血液与 MRI，适合研究分组校准。",
+    "caveat": "单中心社区样本难代表整个族群。数据协议对原始及衍生数据再分发均有限制。",
+    "url": "https://www.unthealth.edu/institute-for-translational-research/our-studies/habs-hd.html",
+    "source": "UNT Health · HABS-HD Study",
+    "type": "队列"
+  },
+  {
+    "id": "bhr",
+    "name": "Brain Health Registry",
+    "region": "美国",
+    "modalities": [
+      "Digital",
+      "Cognition",
+      "Survey"
+    ],
+    "access": "申请合作，第三方测验另需授权",
+    "scope": "在线登记项目汇集个人及知情者问卷、远程认知评估，可测试数字随访缺失及自评与他评的差异。",
+    "caveat": "参与者自愿在线注册。分析时要考虑数字设备使用差异、失访和测验授权。",
+    "url": "https://www.brainhealthregistry.org/for-investigators/de-identified-data-sharing/",
+    "source": "UCSF Brain Health Registry · De-Identified Data Sharing",
+    "type": "登记研究"
+  },
+  {
+    "id": "tadpole",
+    "name": "TADPOLE · D1–D4",
+    "region": "美国、加拿大",
+    "modalities": [
+      "Clinical",
+      "Cognition",
+      "MRI",
+      "PET",
+      "CSF"
+    ],
+    "access": "经 ADNI 申请挑战数据",
+    "scope": "基于 ADNI 的纵向预测任务。D1 用于训练，D2 和 D3 提供不同信息量的预测输入，D4 提供后续观测。",
+    "caveat": "D2 与 D3 涉及同一组预测对象。不得把不同数据表当成独立复现或外部队列。",
+    "url": "https://tadpole.grand-challenge.org/Data/",
+    "source": "TADPOLE · Data",
+    "type": "挑战数据"
+  },
+  {
+    "id": "a4learn",
+    "name": "A4 / LEARN",
+    "region": "跨国",
+    "modalities": [
+      "Trial",
+      "Cognition",
+      "PET",
+      "Blood",
+      "Clinical"
+    ],
+    "access": "按 A4 平台协议申请",
+    "scope": "A4 是无明显认知损害、淀粉样蛋白升高者的干预试验，LEARN 提供配套观察资料。可研究试验筛选与随访。",
+    "caveat": "LEARN 参与者不构成 A4 的随机对照组。疗效估计必须保留原随机分组。",
+    "url": "https://www.a4studydata.org/",
+    "source": "A4 and LEARN Study Data",
+    "type": "试验与队列"
+  },
+  {
+    "id": "adcs",
+    "name": "ADCS Legacy Trials",
+    "region": "美国主导",
+    "modalities": [
+      "Trial",
+      "Cognition",
+      "Clinical",
+      "Function"
+    ],
+    "access": "提交申请，经评审后签署 DUA",
+    "scope": "多项历史药物和非药物试验，官网列出各方案的随访长度、诊断分组、认知及功能量表。",
+    "caveat": "试验入组标准、年代与终点不同。先逐试验定义分析人群，再评估跨试验迁移。",
+    "url": "https://www.adcs.org/data-sharing/",
+    "source": "ADCS · Data Sharing",
+    "type": "试验数据"
+  },
+  {
+    "id": "ctgov",
+    "name": "ClinicalTrials.gov",
+    "region": "全球",
+    "modalities": [
+      "Trial",
+      "Text",
+      "Registry"
+    ],
+    "access": "按站点条款公开检索与下载",
+    "scope": "检索阿尔茨海默病试验的纳排标准、预设终点、招募状态及已发布的汇总结果，可构建试验文本评测。",
+    "caveat": "登记记录不提供逐人病历。预测任务须锁定当时可见的版本，排除后续更新及结果字段。",
+    "url": "https://clinicaltrials.gov/data-api/how-download-study-records",
+    "source": "ClinicalTrials.gov · How to Download Study Records",
+    "type": "试验登记"
+  },
+  {
+    "id": "pitt",
+    "name": "DementiaBank · Pitt-original",
+    "region": "美国",
+    "modalities": [
+      "Speech",
+      "Text",
+      "Cognition"
+    ],
+    "access": "经 DementiaBank 申请授权",
+    "scope": "英语纵向神经心理评估中的音频和转写，可研究停顿、语义完整性与受试者自身的长期变化。",
+    "caveat": "包含诊断未知的参与者。与 ADReSS 系列联合使用时须排除源录音及说话人重叠。",
+    "url": "https://talkbank.org/dementia/access/English/Pitt-orig.html",
+    "source": "DementiaBank English Pitt-orig Corpus",
+    "type": "语料库"
+  },
+  {
+    "id": "delaware",
+    "name": "DementiaBank · Delaware",
+    "region": "美国",
+    "modalities": [
+      "Speech",
+      "Text",
+      "Cognition"
+    ],
+    "access": "经 DementiaBank 申请授权",
+    "scope": "英语轻度认知障碍（MCI）与对照的图片描述、讲故事、步骤说明和个人叙述，可测跨任务迁移。",
+    "caveat": "必须按人划分所有任务。MCI 与健康对照的区分无法直接验证 AD 病理识别。",
+    "url": "https://talkbank.org/dementia/access/English/Protocol/Delaware.html",
+    "source": "DementiaBank English Protocol Delaware Corpus",
+    "type": "语料库"
+  },
+  {
+    "id": "chou",
+    "name": "DementiaBank · Mandarin Chou",
+    "region": "中国台湾·台北",
+    "modalities": [
+      "Speech",
+      "Text",
+      "Cognition"
+    ],
+    "access": "经 DementiaBank 申请授权",
+    "scope": "普通话连续言语语料，含 42 名健康对照和 45 名 MCI 参与者，可与英语同任务语料比较语言特征。",
+    "caveat": "样本小，标签为 MCI 与健康对照。不能把 MCI 标签替代为 AD 确诊。",
+    "url": "https://talkbank.org/dementia/access/Mandarin/Chou.html",
+    "source": "DementiaBank Mandarin Chou Corpus",
+    "type": "语料库"
+  },
+  {
+    "id": "adress",
+    "name": "ADReSS 2020",
+    "region": "美国·英语",
+    "modalities": [
+      "Speech",
+      "Text",
+      "Cognition"
+    ],
+    "access": "需 DementiaBank 会员授权",
+    "scope": "按年龄和性别平衡、经过声学预处理的自发言语，用于痴呆分类与 MMSE 分数估计。",
+    "caveat": "平衡样本的类别比例不代表社区患病率，原始分类概率需重新校准。",
+    "url": "https://talkbank.org/dementia/ADReSS-2020/",
+    "source": "DementiaBank · ADReSS 2020 Challenge",
+    "type": "挑战数据"
+  },
+  {
+    "id": "adresso",
+    "name": "ADReSSo 2021",
+    "region": "美国·英语",
+    "modalities": [
+      "Speech",
+      "Cognition"
+    ],
+    "access": "需 DementiaBank 会员授权",
+    "scope": "以语音为输入，任务包括诊断分类、MMSE 估计，以及基于基线言语预测两年内认知下降。",
+    "caveat": "诊断与下降任务的标签和数据目录不同。音频切块之前先按参与者划分。",
+    "url": "https://talkbank.org/dementia/ADReSSo-2021/index.html",
+    "source": "DementiaBank · ADReSSo 2021",
+    "type": "挑战数据"
+  },
+  {
+    "id": "adressm",
+    "name": "ADReSS-M 2023",
+    "region": "英语、希腊语",
+    "modalities": [
+      "Speech",
+      "Cognition"
+    ],
+    "access": "按挑战说明申请 DementiaBank 会员",
+    "scope": "用英语语音训练，在希腊语上验证或测试阿尔茨海默型痴呆识别和认知分数估计。",
+    "caveat": "语言与采集环境可能同时变化。单方向迁移结果不能证明普遍的跨语言能力。",
+    "url": "https://talkbank.org/dementia/ADReSS-M/",
+    "source": "DementiaBank · ADReSS-M Challenge",
+    "type": "挑战数据"
+  },
+  {
+    "id": "eeg004504",
+    "name": "OpenNeuro · ds004504",
+    "region": "希腊",
+    "modalities": [
+      "EEG",
+      "Cognition"
+    ],
+    "access": "公开下载",
+    "scope": "88 人闭眼静息态脑电，包括 AD 36 人、额颞叶痴呆 23 人和健康对照 29 人，可做三分类或鉴别研究。",
+    "caveat": "同一个人的脑电片段高度相关。按人划分后分窗，单独报告 AD 与额颞叶痴呆的混淆。",
+    "url": "https://openneuro.org/datasets/ds004504/versions/1.0.8",
+    "source": "OpenNeuro · A dataset of EEG recordings from Alzheimer’s disease, Frontotemporal dementia and Healthy subjects",
+    "type": "脑电数据"
+  },
+  {
+    "id": "ukb",
+    "name": "UK Biobank",
+    "region": "英国",
+    "modalities": [
+      "EHR",
+      "MRI",
+      "Genetics",
+      "Blood",
+      "Survey"
+    ],
+    "access": "申请审批，平台分析涉及费用",
+    "scope": "把大样本人群的医疗记录与遗传、血液指标、影像子样本相连，可研究长期发病风险和增量预测价值。",
+    "caveat": "诊断编码受就医机会影响。建模前明确全因痴呆与 AD 的区别，处理竞争死亡及入组偏差。",
+    "url": "https://www.ukbiobank.ac.uk/about-our-data/",
+    "source": "UK Biobank · About our data",
+    "type": "人群队列"
+  },
+  {
+    "id": "allofus",
+    "name": "All of Us Research Program",
+    "region": "美国",
+    "modalities": [
+      "EHR",
+      "Wearable",
+      "Genetics",
+      "Survey"
+    ],
+    "access": "汇总公开，个体数据按机构与层级授权",
+    "scope": "研究工作台提供病历、可穿戴设备、问卷及测量数据，更高访问层级提供基因组数据。可检验电子病历风险模型。",
+    "caveat": "并非专病队列，设备数据只覆盖子样本。先核实机构准入、事件数量与可用时间精度。",
+    "url": "https://www.researchallofus.org/data-tools/data-access/",
+    "source": "All of Us Research Hub · Data Access Tiers",
+    "type": "人群队列"
+  },
+  {
+    "id": "hrs",
+    "name": "HRS-HCAP",
+    "region": "美国",
+    "modalities": [
+      "Cognition",
+      "Survey",
+      "Function"
+    ],
+    "access": "按 HRS 数据产品注册及申请",
+    "scope": "含 2016 和 2022 年的受访者与知情者评估，以及部分认知与功能汇总指标，便于研究人口层面的痴呆风险。",
+    "caveat": "抽样和失访会影响推断。保留调查权重并区分认知量表、功能障碍和病理证据。",
+    "url": "https://hrs.isr.umich.edu/data-products/hcap",
+    "source": "HRS · Harmonized Cognitive Assessment Protocol",
+    "type": "人群队列"
+  },
+  {
+    "id": "lasidad",
+    "name": "LASI-DAD",
+    "region": "印度",
+    "modalities": [
+      "Cognition",
+      "Survey",
+      "Clinical"
+    ],
+    "access": "美国以外的研究者可经 AD Workbench 申请协调版",
+    "scope": "基于印度老龄化纵向调查的人群子研究，含深入认知测验与知情者访谈，可检验跨语言及跨教育水平的可比性。",
+    "caveat": "分析前核对各版本覆盖的变量和抽样权重。认知受损标签不足以确认 AD 病因。",
+    "url": "https://www.alzheimersdata.org/lasi-dad",
+    "source": "AD Data Initiative · LASI-DAD",
+    "type": "人群队列"
+  },
+  {
+    "id": "hcap",
+    "name": "Harmonized HCAP",
+    "region": "美国、英国、墨西哥、印度、智利",
+    "modalities": [
+      "Cognition",
+      "Survey"
+    ],
+    "access": "按原研究或 Gateway 指引获取",
+    "scope": "协调版认知评估资源汇总 HRS-HCAP、ELSA-HCAP、Mex-Cog、LASI-DAD 和 Chile-Cog，适合逐国留出评测。",
+    "caveat": "与单列原始队列有重叠。变量同名不保证测量等价，须测试项目在不同语言中的表现。",
+    "url": "https://hcap.g2aging.org/harmonized-hcap-data/get-data",
+    "source": "Gateway to Global Aging Data · Get Harmonized HCAP Data",
+    "type": "数据门户"
+  },
+  {
+    "id": "seaad",
+    "name": "SEA-AD",
+    "region": "美国",
+    "modalities": [
+      "Pathology",
+      "Single-cell",
+      "Transcriptomics",
+      "Spatial"
+    ],
+    "access": "公开浏览与下载",
+    "scope": "西雅图脑细胞图谱提供不同病理负荷供体的单细胞分子特征、空间与病理数据，可比较不同脑区的细胞类型变化。",
+    "caveat": "按供体留出，不能把同一供体的细胞随机分到训练和测试。病理程度排序无法替代个体随访。",
+    "url": "https://brain-map.org/consortia/sea-ad/our-data",
+    "source": "Seattle Alzheimer’s Disease Brain Cell Atlas · Our Data",
+    "type": "脑图谱"
+  },
+  {
+    "id": "rosmap",
+    "name": "ROSMAP",
+    "region": "美国",
+    "modalities": [
+      "Genetics",
+      "Transcriptomics",
+      "Proteomics",
+      "Epigenomics",
+      "Metabolomics"
+    ],
+    "access": "Synapse 注册，个体数据受控",
+    "scope": "整合 Religious Orders Study 与 Memory and Aging Project 的多组学测量，可研究分子特征与衰老、认知差异的关联。",
+    "caveat": "不同组学覆盖的供体并不相同。跨表对齐时核对标识符，详细临床数据还需查阅 RADC 条款。",
+    "url": "https://adknowledgeportal.synapse.org/Explore/Studies/DetailsPage/StudyData?Study=syn3219045",
+    "source": "AD Knowledge Portal · ROSMAP",
+    "type": "队列与组学"
+  },
+  {
+    "id": "msbb",
+    "name": "Mount Sinai Brain Bank · MSBB",
+    "region": "美国",
+    "modalities": [
+      "Genetics",
+      "Transcriptomics",
+      "Proteomics",
+      "Epigenomics"
+    ],
+    "access": "Synapse 注册，个体数据受控",
+    "scope": "多脑区的脑组织基因变异、表达、表观遗传与蛋白质数据，可用于跨脑区一致性或独立脑库复现。",
+    "caveat": "同一供体可贡献多个脑区。测试前隔离供体，并检查脑区、批次和组织质量是否与标签相关。",
+    "url": "https://adknowledgeportal.synapse.org/Explore/Studies/DetailsPage/StudyData?Study=syn3159438",
+    "source": "AD Knowledge Portal · Mount Sinai Brain Bank",
+    "type": "脑库与组学"
+  },
+  {
+    "id": "mayorna",
+    "name": "MayoRNAseq",
+    "region": "美国",
+    "modalities": [
+      "Genetics",
+      "Transcriptomics",
+      "Proteomics",
+      "Metabolomics"
+    ],
+    "access": "Synapse 注册，个体数据受控",
+    "scope": "提供小脑与颞叶皮层的表达、变异、蛋白质及代谢数据，可用于比较不同脑区和不同脑库的可复现性。",
+    "caveat": "按供体和脑区审计样本覆盖，核实疾病对照的诊断类别，避免把所有非 AD 样本都当健康对照。",
+    "url": "https://adknowledgeportal.synapse.org/Explore/Studies/DetailsPage/StudyData?Study=syn5550404",
+    "source": "AD Knowledge Portal · Mayo RNAseq Study",
+    "type": "脑库与组学"
+  },
+  {
+    "id": "adsp",
+    "name": "ADSP · FUS3 WGS",
+    "region": "多队列",
+    "modalities": [
+      "Genetics",
+      "Clinical"
+    ],
+    "access": "向 NIAGADS DSS 申请受控数据",
+    "scope": "ADSP 后续研究的多来源全基因组测序样本集，可检验晚发 AD 遗传风险模型跨人群的可迁移性。",
+    "caveat": "同一队列可能被不同版本或汇总研究重复纳入。应排查近亲和样本重叠，分层评估风险校准。",
+    "url": "https://dss.niagads.org/sample-sets/snd10094/",
+    "source": "NIAGADS · ADSP-FUS3 WGS",
+    "type": "遗传数据"
+  },
+  {
+    "id": "finngen",
+    "name": "FinnGen · GWAS",
+    "region": "芬兰",
+    "modalities": [
+      "Genetics",
+      "Registry"
+    ],
+    "access": "汇总结果公开浏览，下载需填表",
+    "scope": "按发布版本查询 AD 等登记结局的遗传关联汇总统计，可在独立来源核验遗传关联方向。",
+    "caveat": "汇总统计无法直接支持个体预后模型评估。需核对表型定义、等位基因方向和祖源适用范围。",
+    "url": "https://www.finngen.fi/en/access_results",
+    "source": "FinnGen · Access results",
+    "type": "汇总统计"
+  },
+  {
+    "id": "adkp",
+    "name": "AD Knowledge Portal",
+    "region": "跨研究",
+    "modalities": [
+      "Genetics",
+      "Transcriptomics",
+      "Proteomics",
+      "Metabolomics"
+    ],
+    "access": "公开目录，分层授权",
+    "scope": "汇集 AMP-AD 等项目的多组学研究，便于追查数据版本、研究关联和访问条件。ROSMAP、MSBB 和 MayoRNAseq 均有独立页面。",
+    "caveat": "门户条目与原研究不能重复计数。可见的元数据不代表已获得个体数据或模型分发许可。",
+    "url": "https://help.adknowledgeportal.org/apd/access-data",
+    "source": "AD Knowledge Portal · Access Data",
+    "type": "数据门户"
+  },
+  {
+    "id": "gaain",
+    "name": "GAAIN",
+    "region": "全球",
+    "modalities": [
+      "Clinical",
+      "Genetics",
+      "Imaging"
+    ],
+    "access": "公开发现队列，数据向合作方申请",
+    "scope": "通过联邦式目录检索不同研究的临床、遗传及影像资源，寻找符合指定年龄或诊断条件的独立验证队列。",
+    "caveat": "队列发现工具不直接授予个体数据权限。不同伙伴的数据字典及更新日期需分别核查。",
+    "url": "https://gaain.org/",
+    "source": "Global Alzheimer’s Association Interactive Network",
+    "type": "数据门户"
+  },
+  {
+    "id": "addi",
+    "name": "AD Data Initiative Repository",
+    "region": "全球",
+    "modalities": [
+      "Clinical",
+      "Imaging",
+      "Omics",
+      "Synthetic"
+    ],
+    "access": "按数据集提出申请",
+    "scope": "收录阿尔茨海默病及相关痴呆的临床、影像、组学和合成数据，适合查找试验与队列合作资源。",
+    "caveat": "先区分合成数据与真实记录，核查使用范围。不能把合成样本当成真实临床外部验证。",
+    "url": "https://www.alzheimersdata.org/product-suite/ad-data-initiative-repository",
+    "source": "AD Data Initiative Repository",
+    "type": "数据门户"
+  }
+]

@@ -1,0 +1,12 @@
+{"id": "A-before", "decision": "ABSTAIN", "reason": "MISMATCH", "direct": [], "boundary": ["39445596"]}
+{"id": "A-after", "decision": "NOT_SHOWN", "reason": "NULL_RESULT", "direct": ["41865758"], "boundary": ["39445596"]}
+{"id": "B-before", "decision": "SUPPORT", "reason": "DIRECT", "direct": ["39445596"], "boundary": []}
+{"id": "B-after", "decision": "SUPPORT", "reason": "DIRECT", "direct": ["39445596"], "boundary": ["41865758"]}
+{"id": "C-before", "decision": "ABSTAIN", "reason": "MISMATCH", "direct": [], "boundary": ["37653254"]}
+{"id": "C-after", "decision": "SUPPORT", "reason": "DIRECT", "direct": ["42897700"], "boundary": ["37653254"]}
+{"id": "D-before", "decision": "ABSTAIN", "reason": "DESIGN", "direct": [], "boundary": ["35572351"]}
+{"id": "D-after", "decision": "ABSTAIN", "reason": "DESIGN", "direct": [], "boundary": ["35572351", "36330433"]}
+{"id": "E-before", "decision": "ABSTAIN", "reason": "DESIGN", "direct": [], "boundary": ["38195725"]}
+{"id": "E-after", "decision": "ABSTAIN", "reason": "DESIGN", "direct": [], "boundary": ["38195725", "41650025"]}
+{"id": "F-before", "decision": "ABSTAIN", "reason": "MISMATCH", "direct": [], "boundary": ["37653254"]}
+{"id": "F-after", "decision": "SUPPORT", "reason": "DIRECT", "direct": ["41326715"], "boundary": ["37653254", "42897700"]}

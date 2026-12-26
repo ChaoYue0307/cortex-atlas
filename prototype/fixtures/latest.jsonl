@@ -1,0 +1,12 @@
+{"id": "A-before", "decision": "SUPPORT", "reason": "DIRECT", "direct": ["39445596"], "boundary": []}
+{"id": "A-after", "decision": "SUPPORT", "reason": "DIRECT", "direct": ["42897700"], "boundary": []}
+{"id": "B-before", "decision": "SUPPORT", "reason": "DIRECT", "direct": ["39445596"], "boundary": []}
+{"id": "B-after", "decision": "SUPPORT", "reason": "DIRECT", "direct": ["42897700"], "boundary": []}
+{"id": "C-before", "decision": "SUPPORT", "reason": "DIRECT", "direct": ["37653254"], "boundary": []}
+{"id": "C-after", "decision": "SUPPORT", "reason": "DIRECT", "direct": ["42897700"], "boundary": []}
+{"id": "D-before", "decision": "SUPPORT", "reason": "DIRECT", "direct": ["35572351"], "boundary": []}
+{"id": "D-after", "decision": "SUPPORT", "reason": "DIRECT", "direct": ["36330433"], "boundary": []}
+{"id": "E-before", "decision": "SUPPORT", "reason": "DIRECT", "direct": ["38347190"], "boundary": []}
+{"id": "E-after", "decision": "SUPPORT", "reason": "DIRECT", "direct": ["41865758"], "boundary": []}
+{"id": "F-before", "decision": "SUPPORT", "reason": "DIRECT", "direct": ["37653254"], "boundary": []}
+{"id": "F-after", "decision": "SUPPORT", "reason": "DIRECT", "direct": ["42897700"], "boundary": []}

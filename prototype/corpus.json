@@ -1,0 +1,198 @@
+{
+  "papers": {
+    "34031605": {
+      "pmid": "34031605",
+      "year": 2021,
+      "title": "Prediction of future Alzheimer's disease dementia using plasma phospho-tau combined with other accessible measures",
+      "venue": "Nature Medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34031605/",
+      "summary": "BioFINDER 和 ADNI 中，血浆磷酸化 tau 联合认知测验及 APOE 用于预测由主观认知下降或轻度认知障碍进展至 AD 痴呆的风险。"
+    },
+    "37653254": {
+      "pmid": "37653254",
+      "year": 2023,
+      "title": "A two-step workflow based on plasma p-tau217 to screen for amyloid β positivity with further confirmatory testing only in uncertain cases",
+      "venue": "Nature Aging",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37653254/",
+      "summary": "两个记忆门诊队列共 348 名轻度认知障碍者。先用血浆 p-tau217 等预测 Aβ-PET 阳性概率，仅为中间风险者追加脑脊液检测，研究估计可减少确证检查。"
+    },
+    "38347190": {
+      "pmid": "38347190",
+      "year": 2024,
+      "title": "Plasma proteomic profiles predict future dementia in healthy adults",
+      "venue": "Nature Aging",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38347190/",
+      "summary": "UK Biobank 对 52,645 名入组时无痴呆的成人随访。研究发现 GFAP 等血浆蛋白与日后出现全因痴呆、AD 或血管性痴呆相关。"
+    },
+    "41326715": {
+      "pmid": "41326715",
+      "year": 2026,
+      "title": "Prediction of continuous amyloid positron emission tomography with fluid measures of phosphorylated tau and β-amyloid",
+      "venue": "EMBO Molecular Medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41326715/",
+      "summary": "研究在 BioFINDER-2 和 BioFINDER-1 中用血浆和脑脊液指标建模估计连续 Aβ-PET 负荷。血浆 p-tau217 对解释阳性区间内的负荷差异贡献较大。"
+    },
+    "42897700": {
+      "pmid": "42897700",
+      "year": 2026,
+      "title": "A Two-Stage Plasma Biomarker Algorithm Reduces Amyloid PET Use and the p-Tau217 Gray Zone",
+      "venue": "Annals of Clinical and Translational Neurology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42897700/",
+      "summary": "GRAD 在 ADNI 开发，在 A4/LEARN 的 1,644 名认知未受损者中外部验证。先按 p-tau217 分层，对灰区用多指标模型。相较单用 p-tau217，研究估计可减少 PET 转诊，参照为 Aβ-PET 阳性状态。"
+    },
+    "38195725": {
+      "pmid": "38195725",
+      "year": 2024,
+      "title": "Cerebrospinal fluid proteomics in patients with Alzheimer's disease reveals five molecular subtypes with distinct genetic risk profiles",
+      "venue": "Nature Aging",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38195725/",
+      "summary": "对 419 名 AD 参与者及 187 名对照的脑脊液蛋白进行比较，研究区分五个分子亚型，各组风险变异、结局和脑萎缩模式有差异。该研究没有按分型分配药物。"
+    },
+    "41650025": {
+      "pmid": "41650025",
+      "year": 2026,
+      "title": "Proteomics reveals three molecular subtypes of Alzheimer's disease with distinct progression patterns",
+      "venue": "Alzheimer’s & Dementia",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41650025/",
+      "summary": "研究分析 ADNI 中 550 人的脑脊液蛋白和随访资料，划分三类进展速度有别的分子亚型，并在另三个队列中验证。研究没有比较按分型选药与常规选药。"
+    },
+    "35572351": {
+      "pmid": "35572351",
+      "year": 2021,
+      "title": "Endophenotype-based in silico network medicine discovery combined with insurance record data mining identifies sildenafil as a candidate drug for Alzheimer's disease",
+      "venue": "Nature Aging",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35572351/",
+      "summary": "网络分析将西地那非列为候选。在涵盖 723 万人的保险记录中，使用该药与较低的 AD 诊断风险相关。研究同时报告了细胞模型中的相关变化。"
+    },
+    "36330433": {
+      "pmid": "36330433",
+      "year": 2022,
+      "title": "No association between initiation of phosphodiesterase-5 inhibitors and risk of incident Alzheimer's disease and related dementia: results from the Drug Repurposing for Effective Alzheimer's Medicines study",
+      "venue": "Brain Communications",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36330433/",
+      "summary": "Medicare 肺高血压人群的主动对照研究比较新使用 PDE5 抑制剂（包括西地那非）和内皮素受体拮抗剂者。四种分析均未发现 AD 及相关痴呆复合结局的风险显著降低。"
+    },
+    "39445596": {
+      "pmid": "39445596",
+      "year": 2024,
+      "title": "Associations of semaglutide with first-time diagnosis of Alzheimer's disease in patients with type 2 diabetes: Target trial emulation using nationwide real-world data in the US",
+      "venue": "Alzheimer’s & Dementia",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39445596/",
+      "summary": "在美国电子病历中，研究针对既往无 AD 诊断的 2 型糖尿病患者模拟七项目标试验。相较其他降糖药，司美格鲁肽与三年内较少首次 AD 诊断记录相关。"
+    },
+    "41865758": {
+      "pmid": "41865758",
+      "year": 2026,
+      "title": "Efficacy and safety of oral semaglutide 14 mg (flexible dose) in early-stage symptomatic Alzheimer's disease (evoke and evoke+): two phase 3, randomised, placebo-controlled trials",
+      "venue": "The Lancet",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41865758/",
+      "summary": "evoke 和 evoke+ 是两项 III 期随机安慰剂对照试验，纳入 3,808 名淀粉样病理确证的早期有症状 AD 患者。口服司美格鲁肽与安慰剂在 104 周 CDR-SB 变化上的组间差异均未达统计学显著。"
+    },
+    "35841241": {
+      "pmid": "35841241",
+      "year": 2022,
+      "title": "Prediction of Cognitive Decline for Enrichment of Alzheimer's Disease Clinical Trials",
+      "venue": "Journal of Prevention of Alzheimer’s Disease",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35841241/",
+      "summary": "研究用多队列共 2,098 名参与者的基线数据预测 24 或 48 个月内 CDR-SB 的变化，并估计富集高进展风险者可以如何改变试验所需样本量。"
+    }
+  },
+  "cases": [
+    {
+      "case": "A",
+      "years": [
+        2024,
+        2026
+      ],
+      "claim": "口服司美格鲁肽在早期有症状 AD 患者中，较安慰剂显著减缓了 104 周 CDR-SB 恶化吗？",
+      "track": "司美格鲁肽与 AD。",
+      "papers": [
+        "38347190",
+        "39445596",
+        "42897700",
+        "41865758"
+      ],
+      "causal": true
+    },
+    {
+      "case": "B",
+      "years": [
+        2024,
+        2026
+      ],
+      "claim": "在既往无 AD 诊断的 2 型糖尿病患者中，观察资料是否报告司美格鲁肽相较其他降糖药与三年内较少的首次 AD 诊断记录相关？",
+      "track": "司美格鲁肽与 AD。",
+      "papers": [
+        "38347190",
+        "39445596",
+        "42897700",
+        "41865758"
+      ],
+      "causal": false
+    },
+    {
+      "case": "C",
+      "years": [
+        2023,
+        2026
+      ],
+      "claim": "在认知未受损的独立样本中，是否有外部验证显示给 p-tau217 灰区追加多指标模型能减少模拟的 Aβ-PET 转诊？",
+      "track": "使用血浆 p-tau217 分流 Aβ 确证检查。",
+      "papers": [
+        "37653254",
+        "34031605",
+        "41650025",
+        "42897700"
+      ],
+      "causal": false
+    },
+    {
+      "case": "D",
+      "years": [
+        2021,
+        2022
+      ],
+      "claim": "这些研究是否确立了西地那非对一般人群新发 AD 的因果预防作用？",
+      "track": "西地那非或包含它的 PDE5 抑制剂与 AD 或相关痴呆。",
+      "papers": [
+        "35572351",
+        "34031605",
+        "36330433",
+        "35841241"
+      ],
+      "causal": true
+    },
+    {
+      "case": "E",
+      "years": [
+        2024,
+        2026
+      ],
+      "claim": "相较于常规选药，按脑脊液蛋白组分子亚型选药能改善 AD 患者的临床结局吗？",
+      "track": "脑脊液蛋白组分子亚型与 AD。",
+      "papers": [
+        "38347190",
+        "38195725",
+        "41650025",
+        "41865758"
+      ],
+      "causal": true
+    },
+    {
+      "case": "F",
+      "years": [
+        2023,
+        2026
+      ],
+      "claim": "研究是否已用血浆和脑脊液指标估计连续的 Aβ-PET 负荷，并考察阳性区间内的差异？",
+      "track": "用体液指标估计 Aβ-PET 的阳性状态或连续负荷。",
+      "papers": [
+        "37653254",
+        "34031605",
+        "41326715",
+        "42897700"
+      ],
+      "causal": false
+    }
+  ]
+}

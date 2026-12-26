@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1f7ff">
+<meta name="description" content="Cortex Atlas 是一份中文阿尔茨海默病 AI 研究图谱。查阅大模型、智能体、临床与组学研究，找到数据集、评测基准和可检验的研究提案。">
+<title>阿尔茨海默病 AI 研究图谱 · Cortex Atlas</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="atlas.css">
+<script defer src="atlas.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#focus"><img src="mark.svg" alt="" width="52" height="45"><b>Cortex Atlas</b></a>
+<nav aria-label="主导航"><a class="navindex" href="#focus">研究索引</a><a href="#insights">突破方向</a><a href="#methods">方法与边界</a><a class="github" href="https://github.com/ChaoYue0307/cortex-atlas" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库">GitHub</a><a class="code" aria-label="源码下载" href="#repo"><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg><span>源码下载</span></a></nav>
+</div></header>
+<main>
+<div class="hero"><div class="wrap"><h1>阿尔茨海默病 <em>AI</em> 研究图谱</h1><p>大模型与智能体如何改变早筛、诊断、病程预测和照护？</p>
+<div class="date"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M7 3v4m10-4v4"/></svg><a href="#updates" title="查看更新记录">更新于 <time id="stamp"></time>　›</a></div>
+</div></div>
+<section class="wrap" id="catalog" aria-label="研究检索">
+<div class="tabs" id="tabs"></div>
+<div class="filters" id="filters" hidden>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input id="query" type="search" aria-label="搜索当前栏目" autocomplete="off" placeholder="搜索文献标题、方法或关键词"></label>
+<select id="topic" aria-label="按方向筛选"></select><select id="year" aria-label="按年份或类型筛选"></select>
+<button class="iconbtn" id="save" title="只看本机收藏" aria-label="只看本机收藏" aria-pressed="false"></button>
+<button class="iconbtn" id="download" title="导出筛选结果为 CSV" aria-label="导出筛选结果为 CSV"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg></button>
+</div>
+<div id="note"></div><div id="message" role="status" aria-live="polite">正在载入研究索引…</div>
+<div id="table"></div><div id="pager"></div>
+<noscript>启用 JavaScript 即可检索。也可以<a href="Cortex-Atlas.zip">下载完整研究仓库</a>。</noscript>
+</section>
+</main>
+<footer><div class="wrap"><span>Cortex Atlas　·　研究资料与方法讨论，不提供个人医疗建议。</span><div><a href="#updates">更新记录</a><a href="#methods">检索与核查</a><a href="#repo">数据与源码</a><a href="https://github.com/ChaoYue0307/cortex-atlas" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></footer>
+<dialog id="detail" aria-labelledby="heading"><div class="bar"><span id="crumb"></span><button id="copy" title="复制当前页链接">复制链接</button><button id="close" title="关闭" aria-label="关闭详情"><svg viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div><article id="article"></article></dialog>
+<div id="toast" role="status"></div>
+</body></html>
