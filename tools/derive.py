@@ -58,3 +58,30 @@ for t,name,fields in [('datasets','数据资源',[('region','地区'),('modaliti
         for k,n in fields:text+=['**'+n+'**　'+('、'.join(r[k]) if isinstance(r[k],list) else r[k])]
         if r.get('extra'):text+=['[补充资料]('+r['extra']+')']
     write(root/('docs/'+t.title()+'.md'),'\n\n'.join(text)+'\n')
+
+# Derive the trial interface and the searchable reading guide from the same records.
+study=load('trials')
+rmap={r['id']:r for r in study['records']}
+routes=load('therapy')
+stats={k:v for k,v in study.items() if k!='records'}
+stats['titles']={k:rmap[k]['title']for k in sorted({k for r in routes for k in r['trials']})}
+stats.update(randomized=sum(r['allocation']=='RANDOMIZED' for r in rmap.values()),
+             results=sum(r['results'] for r in rmap.values()),
+             completed=sum(r['status']=='COMPLETED' for r in rmap.values()))
+write(data/'trialStats.json',json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
+shutil.copyfile(root/'txpilot/cases.json',data/'txpilot.json')
+proposals={x['id']:x for x in load('proposals')}
+web='https://cortex-atlas-ad.chaoyue0307.chatgpt.site/#'
+guide=['# AI 药物发现与新疗法','[专题检索]('+web+'therapy) · [试验索引]('+web+'trials) · [试答 TrialScope-AD]('+web+'txpilot) · [数据边界](Registry.md)',
+       '先看研究能支持哪一项判断，再选择模型和数据。每条的 AI 问题与实验均为研究建议。相关登记不是疗效证明，链接包括启发性对照和后续研究，不一定是所引论文的同一试验。数据源为 ClinicalTrials.gov，处理时间 '+study['version']['dataTimestamp'][:10]+'。']
+for x in routes:
+    guide.append('## ['+x['title']+']('+web+'therapy/'+x['id']+')')
+    guide.append(x['area']+' · '+x['stage']+'　'+x['summary'])
+    for field,label in [('ai','AI 可检验的问题'),('gap','证据缺口'),('next','下一项实验')]:
+        guide.append('**'+label+'**　'+x[field])
+    for field,label in [('papers','代表研究'),('datasets','数据资源'),('benchmarks','可对照的评测')]:
+        guide.append('**'+label+'**　'+links(field,x[field]))
+    guide.append('**提案**　'+'、'.join('['+proposals[k]['title']+']('+web+'proposals/'+k+')'for k in x['proposals']))
+    if x['trials']:guide.append('**相关登记**　'+'、'.join('['+k+'](https://clinicaltrials.gov/study/'+k+')'for k in x['trials']))
+    if x['sources']:guide.append('**其他依据**　'+'、'.join('['+a+']('+b+')'for a,b in x['sources']))
+write(root/'docs/Therapies.md','\n\n'.join(guide)+'\n')

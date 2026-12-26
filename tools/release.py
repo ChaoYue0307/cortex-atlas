@@ -7,6 +7,9 @@ paths=['.gitignore','README.md','dist/index.html','dist/atlas.css','dist/atlas.j
 paths+=['docs/'+k+'.md' for k in ('Agenda','Methods','Papers','Protocol','Datasets','Benchmarks','Proposals')]
 paths+=['docs/Teaching-notes.json','docs/Weekly.md','tests/test_refresh.py','dist/data/updates.json']
 paths+=['dist/data/'+k+'.json' for k in ('papers','datasets','benchmarks','proposals','search','candidates','pilot')]
+paths+=['dist/therapy.js','tools/trials.py','docs/Therapies.md','docs/Registry.md','tests/test_therapy.py']
+paths+=['dist/data/'+k+'.json' for k in ('therapy','trials','trialStats','txpilot')]
+paths+=['txpilot/'+k for k in ('README.md','cases.json','score.py','test_score.py')]
 out=base/'dist'
 stamp=json.loads((out/'data/updates.json').read_text(encoding='utf8'))[0]['date']
 manifest={'date':stamp,'files':{}}

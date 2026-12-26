@@ -15,3 +15,14 @@ nav .github{font-family:Arial,sans-serif;font-weight:600}
 footer>.wrap>div{display:flex;flex-wrap:wrap;row-gap:10px}
 @media(max-width:600px){nav a[href="#methods"]{display:none}}
 @media(max-width:350px){nav a[href="#insights"]{display:none}}
+.tabs{gap:clamp(15px,1.6vw,30px)}
+.tabs a{padding-inline:2px;font-size:clamp(1rem,1.22vw,1.2rem)}
+#trialMore{margin:-5px 0 15px;flex-wrap:wrap;gap:10px}
+#trialMore select{font-size:.94rem;height:40px;max-width:235px;min-width:138px}
+.r.therapy .title,.r.trials .title{line-height:1.45}
+.r.therapy .tag{background:#e2f4ee;color:#07594d}
+.r.trials .tag{background:#e6eefc}
+.r.trials .summary,.r.therapy .summary{overflow-wrap:anywhere}
+.r.trials .source,.r.therapy .source{line-height:1.55}
+@media(min-width:781px){.r.trials,.r.therapy{grid-template-columns:13% minmax(0,1fr) 17% 10% 38px}}
+@media(max-width:780px){#trialMore{grid-template-columns:1fr 1fr;margin-top:10px}#trialMore select{min-width:0;max-width:none}.r.trials .year{white-space:normal}.r.trials .source,.r.therapy .source{white-space:normal;min-width:0}}

@@ -6,13 +6,23 @@
 
 | 内容 | 范围 | 入口 |
 |---|---|---|
-| 大模型与 Agent | 70 项，涵盖基础模型、科研与临床智能体、推理及关键对照，已计入精选文献 | [专题](https://cortex-atlas-ad.chaoyue0307.chatgpt.site/#focus) |
-| 精选文献 | 118 篇，其中 36 篇按预印本版本解读。含临床试验、规范等参照资料 | [解读](docs/Papers.md) · [BibTeX](dist/references.bib) |
-| 数据资源 | 34 项，含队列、语料、门户及挑战数据，来源可能重叠 | [目录](docs/Datasets.md) |
-| 基准与评测方案 | 32 项，区分历史赛事、论文评测、未完成项目 | [目录](docs/Benchmarks.md) |
-| 研究提案 | 16 项，每项附先例、实验设计、对照、指标和停止条件 | [全文](docs/Proposals.md) |
+| 大模型与 Agent | 75 项，涵盖基础模型、科研与临床智能体、推理及关键对照，已计入精选文献 | [专题](https://cortex-atlas-ad.chaoyue0307.chatgpt.site/#focus) |
+| 药物与新疗法 | 23 个方向，关联 70 篇文献与 47 条登记，均与其他栏目重叠 | [导读](docs/Therapies.md) · [在线专题](https://cortex-atlas-ad.chaoyue0307.chatgpt.site/#therapy) |
+| 临床试验 | ClinicalTrials.gov 于 2026-12-22 处理的 2,205 条筛选记录，含历史、非药物和照护试验 | [筛选规则](docs/Registry.md) · [试验索引](https://cortex-atlas-ad.chaoyue0307.chatgpt.site/#trials) |
+| TrialScope-AD | 16 篇临床论文，12 组配对题，24 个判断 | [离线评分器](txpilot/README.md) |
+| 精选文献 | 169 篇，其中 39 篇按预印本版本解读。含临床试验、规范等参照资料 | [解读](docs/Papers.md) · [BibTeX](dist/references.bib) |
+| 数据资源 | 50 项，含药物与靶点数据库、队列、语料、门户及挑战数据，来源可能重叠 | [目录](docs/Datasets.md) |
+| 基准与评测方案 | 43 项，区分历史赛事、论文评测、未完成项目 | [目录](docs/Benchmarks.md) |
+| 研究提案 | 26 项，每项附先例、实验设计、对照、指标和停止条件 | [全文](docs/Proposals.md) |
 | 原始候选 | 10,243 条来自 Europe PMC 与 arXiv 的题录，含 785 条语言模型等相关检索命中 | [记录](dist/data/candidates.json) · [检索式](dist/data/search.json) |
 | EvidenceShift-AD | 12 篇公开文献，6 组配对问题，12 个判断 | [评分器说明](prototype/README.md) · [扩大评测的方案](docs/Protocol.md) |
+
+## 药物发现和疗法研究，从哪里切入？
+
+- [候选药物与反证](https://cortex-atlas-ad.chaoyue0307.chatgpt.site/#therapy/drug-agent)　检验 Agent 能否识别重复样本、主动对照和证据缺口。
+- [Tau 与核酸干预](https://cortex-atlas-ad.chaoyue0307.chatgpt.site/#therapy/tau-rna)　对照早期标志物、后续登记和公司披露，核对主要终点。
+- [试验家族去重](https://cortex-atlas-ad.chaoyue0307.chatgpt.site/#proposals/trial-lineage)　把多篇报告还原成可核查的独立证据。见[研究路线](docs/Agenda.md)。
+- [临床证据判断题](https://cortex-atlas-ad.chaoyue0307.chatgpt.site/#txpilot)　适合先做模型错误分析。题目公开，未经过临床专家独立复核，不能当成正式盲测成绩。
 
 ## 三个最值得先验证的问题
 
@@ -28,8 +38,10 @@
 
 ```bash
 python3 -B prototype/demo.py
+python3 -B txpilot/score.py
 python3 -B -m unittest discover -s tests -v
 python3 -B -m unittest discover -s prototype -v
+python3 -B -m unittest discover -s txpilot -v
 python3 tools/derive.py
 python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```
@@ -38,6 +50,6 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 ## 维护和引用
 
-编辑 `dist/data/` 下的精选数据，更新题目时同步编辑 `prototype/` 和 `docs/Teaching-notes.json`。运行 `tools/derive.py` 重建 Markdown、BibTeX 和网页试答。检索脚本单独更新候选层，不自动改动研究结论。详细步骤见 [Methods.md](docs/Methods.md)。
+编辑 `dist/data/` 下的精选数据，试验登记按 [Registry.md](docs/Registry.md) 更新。更新题目时同步编辑 `prototype/` 、`txpilot/` 和 `docs/Teaching-notes.json`。运行 `tools/derive.py` 重建 Markdown、BibTeX 和网页试答。检索脚本单独更新候选层，不自动改动研究结论。详细步骤见 [Methods.md](docs/Methods.md)。
 
 学术引用请回到论文原文，核实作者顺序、最终版本、发表年份、卷期页码与更正。BibTeX 供初步导入，题录服务可能简写姓名或截断合作组。文献与数据的权利、授权和再分发条件由各自来源规定。本项目只提供导航、研究性分析与公开书目信息，未授予任何受限数据权限。网页脑图是生成式插画。所有示例均不构成临床评估或医疗建议。

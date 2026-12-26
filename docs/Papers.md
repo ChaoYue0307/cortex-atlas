@@ -2,6 +2,514 @@
 
 每条关联原始出处。预印本按所引版本解读。
 
+## 药物与试验
+
+### [Multiscale Topological Transcriptomic Analysis for Alzheimer's Disease Drug Repurposing](https://doi.org/10.1021/acs.jcim.6c03396)
+
+J Chem Inf Model · 2026 · 研究 · 基础研究
+
+**多尺度网络 · 靶点与药物排序**　研究者从 8 个 AD 转录组数据集提名 67 个关键基因，其中 5 个靶点有可用于训练的活性数据。研究据此筛查现有药物，产生待测候选。
+
+**解读边界**　从疾病网络到活性模型，证据只覆盖部分靶点。对接构象无法确认实际结合、脑内暴露或安全性。
+
+### [Generative AI-Assisted Molecular Design of AChEIs](https://doi.org/10.1021/acs.jcim.6c02233)
+
+J Chem Inf Model · 2026 · 研究 · 基础研究
+
+**RL-GraphVAE · 分子生成与体外验证**　针对 AD 对症治疗相关的乙酰胆碱酯酶，生成模型提出候选。作者报告一种候选具有酶抑制活性，体外对 hERG 通道的抑制弱于参照药物。
+
+**解读边界**　单项离子通道结果不足以确定人体心脏安全性。酶活性也不能回答能否改善认知或延缓病程。
+
+### [A biology-based quality-diversity algorithm for drug repurposing in Alzheimer's disease using automated machine learning](https://doi.org/10.1186/s13040-026-00550-4)
+
+BioData Min · 2026 · 研究 · 基础研究
+
+**AlzKB · 兼顾预测与机制多样性**　研究把图神经网络与自动机器学习结合，按机制差异保留多组候选。多次运行能找回已知药物与基因的关系，也将潜在环境风险因素排在前列。
+
+**解读边界**　关联方向决定候选的含义。强关联可能指向危险暴露，排名本身无法区分保护与损害。
+
+### [Bridging the computational-experimental gap: leveraging large language model to prioritize Alzheimer's therapeutics based on comparison of learning models](https://doi.org/10.1038/s44401-026-00074-3)
+
+Npj Health Syst · 2026 · 研究 · 基础研究
+
+**LLM 智能体 · 候选药物证据归纳**　三种模型在知识图谱上合计提名 90 种药物。智能体汇总论文证据，研究者再用患者队列、试验注册和药理评阅核对候选。
+
+**解读边界**　注册记录只能说明有人研究过该药。找回既有治疗与发现新疗效是两种任务，论文未提供新候选的体内疗效验证。
+
+### [ALPACA: A Reinforcement Learning Environment for Medication Repurposing and Treatment Optimization in Alzheimer's Disease](https://arxiv.org/abs/2602.19298v1)
+
+arXiv · 2026 · 预印本 · 基础研究
+
+**ALPACA · 序贯用药模拟环境**　研究用 ADNI 纵向资料学习给定用药下的病程变化。在这个模拟环境里，强化学习策略的记忆相关指标优于模拟的不治疗与模仿临床行为两种基线。
+
+**解读边界**　策略和评估都依赖学习出的转移模型。患者用药选择中的混杂、模拟误差和罕见不良事件都可能改变排序。
+
+### [MolOrgGPT: De Novo Generation via Large Language Models and Reinforcement Learning](https://doi.org/10.1021/acs.jcim.5c02400)
+
+J Chem Inf Model · 2026 · 研究 · 基础研究
+
+**MolOrgGPT · 大模型与强化学习**　通用分子生成框架以 AD 相关蛋白为案例，按计算预测的结合表现筛选生成分子，并分析排名靠前的结合构象。
+
+**解读边界**　论文主要检验模型能否提出符合计算指标的候选。真实活性、脑内可达性及人体获益仍待独立验证。
+
+### [Large Language Model-Driven Prioritization of Alzheimer’s Disease Drug Targets Across Multidimensional Criteria](https://doi.org/10.64898/2025.12.28.25343106)
+
+medRxiv · 2025 · 预印本 · 基础研究
+
+**检索增强大模型 · 靶点两两比较**　作者在 522 个有高质量化学探针的 AD 相关靶点上比较排序策略。两两比较在六项标准中的五项优于逐项打分，安全性和竞争格局仍难评估。
+
+**解读边界**　样本偏向已有工具与研究积累的靶点。检索能找到已知临床进展，因此找回成熟靶点的成绩不能外推到新靶点。
+
+### [CauReL: Dynamic Counterfactual Learning for Precision Drug Repurposing in Alzheimer's Disease](https://doi.org/10.21203/rs.3.rs-8206648/v1)
+
+Research Square · 2025 · 预印本 · 临床AD
+
+**CauReL · 反事实表征学习**　研究使用 OneFlorida+ 与 All of Us 的 28,605 名 MCI 患者数据，联合估计 AD 诊断风险和转化时间，探索不同患者群体的用药关联。
+
+**解读边界**　表征平衡仅能处理可测量的差异。个体在另一种用药下的结局无法直接观测，亚组获益需要独立验证。
+
+### [Integrating explainable artificial intelligence with multiomics systems biology and electronic health record data mining for personalized drug repurposing in Alzheimer's disease](https://doi.org/10.1093/bib/bbaf623)
+
+Brief Bioinform · 2025 · 研究 · 临床AD
+
+**PRISM-ML · 多组学与主动对照**　作者用 2,105 份脑样本的组学资料定位候选基因，再从知识图谱选出六种已获批药物。理赔分析发现其中一种药物相对同类对照与较低的 AD 诊断率相关。
+
+**解读边界**　比较同类药物有助于控制适应证差异，仍可能受处方选择、用药时长与就诊频率影响。该关联不支持直接用药。
+
+### [Drug repurposing for Alzheimer's disease using a graph-of-thoughts based large language model to infer drug-disease relationships in a comprehensive knowledge graph](https://doi.org/10.1186/s13040-025-00466-5)
+
+BioData Min · 2025 · 研究 · 基础研究
+
+**ESCARGOT · 思维图与 AlzKB**　研究对比五种药物重定位策略，涵盖通用图模型、AD 专用图谱与大语言模型。作者报告在 AlzKB 上加入思维图推理后，药物与疾病关系推断表现进一步改善。
+
+**解读边界**　图谱或模型训练数据可能已包含待测关系。要检验发现能力，需要按时间截断证据，并排除已有关系的同义表述。
+
+### [Cell-type-directed network-correcting combination therapy for Alzheimer's disease](https://doi.org/10.1016/j.cell.2025.06.035)
+
+Cell · 2025 · 研究 · AD病理
+
+**细胞类型网络 · 联合用药动物验证**　研究整合单细胞转录组、药物扰动与临床记录，提出分别作用于神经元和胶质细胞表达网络的组合。在同时有 Aβ 与 tau 沉积的小鼠中，组合组的记忆和病理指标优于单药及对照组。
+
+**解读边界**　记忆表现与网络变化都来自动物模型。人体长期合用时的毒性、耐受性和临床效果仍未确定。
+
+### [Pharmacoepidemiology evaluation of bumetanide as a potential candidate for drug repurposing for Alzheimer's disease](https://doi.org/10.1002/alz.13872)
+
+Alzheimers Dement · 2024 · 研究 · 临床AD
+
+**Medicare · 独立药物流行病学复核**　研究在 833,561 名 Medicare 受益人中考虑布美他尼的使用时长，未发现用药与首次 AD 诊断风险之间存在显著关联。
+
+**解读边界**　此前的病历分析考察患病率，本研究考察首次诊断。总体队列的结果无法单独判定 APOE ε4 携带者是否存在不同效应。
+
+### [Leveraging generative AI to prioritize drug repurposing candidates for Alzheimer's disease with real-world clinical validation](https://doi.org/10.1038/s41746-024-01038-3)
+
+NPJ Digit Med · 2024 · 研究 · 临床AD
+
+**ChatGPT · 提名后跨队列复核**　研究反复请 ChatGPT 提名候选，再在范德堡大学医学中心和 All of Us 的老年人数据中检验排名前十的药物。合并分析中三种用药与较低的新发 AD 风险相关。
+
+**解读边界**　两个队列都是观察性资料。用药适应证与医疗可及性可能影响比较，模型也可能重复训练语料中的既有假说。
+
+### [Integrating Comorbidity Knowledge for Alzheimer's Disease Drug Repurposing using Multi-task Graph Neural Network](https://pubmed.ncbi.nlm.nih.gov/37350918/)
+
+AMIA Jt Summits Transl Sci Proc · 2023 · 研究 · 基础研究
+
+**多任务图神经网络 · 血管共病**　研究把 AD 与血管共病的遗传标记、分子互作和已知治疗纳入同一张图，再根据节点相似性提出重定位候选，并查阅相关文献。
+
+**解读边界**　图中邻近可能来自共同风险因素。改善共病、缓解伴随症状和改变 AD 病理需要分别检验。
+
+### [Artificial intelligence assisted identification of potential tau aggregation inhibitors: ligand- and structure-based virtual screening, in silico ADME, and molecular dynamics study](https://doi.org/10.1007/s11030-023-10645-3)
+
+Mol Divers · 2023 · 研究 · 基础研究
+
+**PyRMD · tau 聚集虚拟筛查**　机器学习筛查结合结构模拟，最终提名七个可能干预 tau 聚集的候选。研究产出是按计算证据筛选的待测清单。
+
+**解读边界**　预测结合不能证明实际抑制聚集。不同 tau 构象、神经元毒性与脑内暴露均可能改变候选顺序。
+
+### [Synthesize heterogeneous biological knowledge via representation learning for Alzheimer's disease drug repurposing](https://doi.org/10.1016/j.isci.2022.105678)
+
+iScience · 2022 · 研究 · 基础研究
+
+**多任务深度学习 · 神经元验证**　研究把分子互作、转录变化、临床前与人群证据用于候选排序。作者在神经元细胞中观察到若干组合降低氧化应激，同时维持细胞活力和形态。
+
+**解读边界**　细胞活力与氧化应激只覆盖部分效应。组合能否带来超出单药的长期认知获益仍待检验。
+
+### [Experimental and real-world evidence supporting the computational repurposing of bumetanide for APOE4-related Alzheimer's disease](https://doi.org/10.1038/s43587-021-00122-7)
+
+Nat Aging · 2021 · 研究 · AD病理
+
+**APOE 分层 · 转录组逆转与模型验证**　按 APOE 基因型匹配脑组织与药物扰动表达谱后，布美他尼成为候选。研究报告小鼠和人源神经元中的相关变化，另在两套老年人病历中观察到用药者的 AD 患病率较低。
+
+**解读边界**　模型按 APOE 分层，病历中的患病率关联不能证明预防作用。后续 Medicare 纵向研究未见显著关联，两项研究的终点和人群不同。
+
+[正式更正](https://doi.org/10.1038/s43587-021-00144-1)　更正仅补充致谢中漏列的一项 NIH 资助，未涉及分析或研究结论。
+
+### [Machine learning identifies candidates for drug repurposing in Alzheimer's disease](https://doi.org/10.1038/s41467-021-21330-0)
+
+Nat Commun · 2021 · 研究 · AD病理
+
+**DRIAD · 药物扰动与 Braak 分期**　研究以 80 种药物在人源神经细胞培养物中引起的表达变化为特征，按这些基因集合预测脑组织 Braak 病理分期的能力排列候选。
+
+**解读边界**　分期预测力说明药物作用涉及与病理相关的基因。作用方向及能否逆转病理需要单独检验。
+
+### [Lecanemab in Early Alzheimer's Disease](https://pubmed.ncbi.nlm.nih.gov/36449413/)
+
+NEJM · 2023 · 研究 · 临床AD
+
+**Clarity AD · Lecanemab 抗 Aβ 抗体 III 期随机试验**　1,795 名有淀粉样病理证据的早期 AD 参与者接受随机分组。18 个月时，仑卡奈单抗组 CDR-SB 平均增加 1.2100 分，安慰剂组增加 1.6600 分，两组均有恶化。
+
+**解读边界**　平均恶化少 0.45 分不代表每个人都有可感知的改善。治疗组出现输注反应和淀粉样蛋白相关影像异常（ARIA），需将风险与疗效分别建模。
+
+### [Donanemab in Early Symptomatic Alzheimer Disease: The TRAILBLAZER-ALZ 2 Randomized Clinical Trial](https://pubmed.ncbi.nlm.nih.gov/37459141/)
+
+JAMA · 2023 · 研究 · 临床AD
+
+**TRAILBLAZER-ALZ 2 · Donanemab 抗 Aβ 抗体 III 期随机试验**　研究纳入 1,736 名有淀粉样及 tau 病理证据的早期有症状 AD 参与者。第 76 周，多奈单抗组综合认知和功能量表 iADRS 的平均下降幅度在合并人群中较安慰剂少 2.9200 分。
+
+**解读边界**　低至中等 tau 组和合并人群是不同分析集。试验存在脑水肿和严重不良事件，不能仅据斑块变化预测净获益，也不能跨试验直接比较抗体优劣。
+
+### [Trial of Solanezumab in Preclinical Alzheimer's Disease](https://pubmed.ncbi.nlm.nih.gov/37458272/)
+
+NEJM · 2023 · 研究 · AD病理
+
+**A4 · 临床前 AD III 期随机试验**　1,169 名认知未受损但脑内淀粉样蛋白升高的参与者随机分组。240 周内，solanezumab 组的淀粉样蛋白累积较少，主要认知终点 PACC 未显示显著获益。
+
+**解读边界**　靶向单体 Aβ 的这一试验不能回答其他抗体或疾病阶段的疗效问题。病理阳性、临床症状和预防效果应分开标注。
+
+### [Modified titration of donanemab reduces ARIA risk and maintains amyloid reduction](https://pubmed.ncbi.nlm.nih.gov/40172303/)
+
+Alzheimer’s & Dementia · 2025 · 研究 · 临床AD
+
+**TRAILBLAZER-ALZ 6 · 随机比较抗体给药方案**　843 人被随机分至四组。第 24 周，多奈单抗改良递增组的水肿或积液型影像异常（ARIA-E）发生率为 13.70%，标准组为 23.70%。两组平均淀粉样蛋白降幅相近。
+
+**解读边界**　主要终点是 ARIA-E 风险。相近的斑块变化不能证明长期认知获益等效。达到试验停药标准的数据应采用期刊更正值。
+
+[正式更正](https://doi.org/10.1002/alz.70576)　更正第 3.6 节及附表 S12、S13 中达到停药标准的人数及比例。第 24 周改良组更正为 66 人（32.80%），未更改主要终点 ARIA-E 发生率。
+
+### [Amyloid-Related Imaging Abnormalities With Donanemab in Early Symptomatic Alzheimer Disease: Secondary Analysis of the TRAILBLAZER-ALZ and ALZ 2 Randomized Clinical Trials](https://pubmed.ncbi.nlm.nih.gov/40063015/)
+
+JAMA Neurology · 2025 · 研究 · 临床AD
+
+**多奈单抗安全性 · 试验二次分析**　分析合并两项安慰剂对照试验及开放标签补充研究，共 3,030 人。APOE ε4 拷贝数较多、基线脑微出血较多、皮质表面铁沉积和较高平均动脉压均与更高 ARIA-E 风险相关。
+
+**解读边界**　风险因素没有随机分配，部分分析为事后探索。预测时须将治疗前影像与治疗中发现的异常分开，并对外部病例重新验证。
+
+### [Predictors of amyloid-related imaging abnormalities in a real-world cohort treated with anti-amyloid therapy](https://pubmed.ncbi.nlm.nih.gov/43129880/)
+
+Journal of Alzheimer’s Disease · 2026 · 研究 · 临床AD
+
+**常规诊疗中的 ARIA · 回顾性风险建模**　研究回顾接受仑卡奈单抗或多奈单抗的 153 名患者，其中 32 人发生 ARIA。携带更多 APOE ε4 等位基因与更高的 ARIA 发生率相关。
+
+**解读边界**　事件数量有限，纯合子风险估计区间很宽。研究合计水肿、出血和混合型异常，不能把事件率直接当作 ARIA-E 风险。
+
+### [The TREM2 agonistic antibody AL002 in early Alzheimer's disease: a phase 2 randomized trial](https://pubmed.ncbi.nlm.nih.gov/41787076/)
+
+Nature Medicine · 2026 · 研究 · 临床AD
+
+**AL002 · 小胶质细胞 TREM2 激动抗体 II 期随机试验**　381 名早期 AD 参与者接受随机分组。AL002 使脑脊液可溶性 TREM2 下降、骨桥蛋白升高，但各剂量组与安慰剂组在主要终点 CDR-SB 变化上均无显著差异。
+
+**解读边界**　中枢靶点响应与患者获益可能分离。研究还观察到类似 ARIA 的影像改变，阴性结果应限定在所测药物、阶段和终点内。
+
+### [Tau-targeting antisense oligonucleotide MAPTRx in mild Alzheimer's disease: a phase 1b, randomized, placebo-controlled trial](https://pubmed.ncbi.nlm.nih.gov/37095250/)
+
+Nature Medicine · 2023 · 研究 · 临床AD
+
+**MAPTRx / BIIB080 · tau 反义寡核苷酸 Ib 期随机试验**　46 名轻度 AD 参与者入组。研究以安全性为主要终点，探索性分析发现脑脊液总 tau 随剂量增加而下降，较高剂量的两个组观察到平均降幅超过一半。
+
+**解读边界**　这项早期研究可以评估分子靶点响应，样本量与终点设置均不足以判断认知下降是否减缓。后续 PET 分析来自同一试验。
+
+[正式更正](https://doi.org/10.1038/s41591-023-02639-3)　更正作者 Daniel Blackburn 的机构署名，未变更试验结果。
+
+### [Exploratory Tau Biomarker Results From a Multiple Ascending-Dose Study of BIIB080 in Alzheimer Disease: A Randomized Clinical Trial](https://pubmed.ncbi.nlm.nih.gov/37902726/)
+
+JAMA Neurology · 2023 · 研究 · AD病理
+
+**BIIB080 · tau PET 亚研究与开放延长期**　在 MAPTRx 同一项 Ib 期试验中，25 周 PET 亚研究有 13 人。第 100 周的 12 人影像随访显示，所评估各脑区的 tau PET 信号相较基线降低。
+
+**解读边界**　长期观察缺少同步安慰剂对照。合并证据时应按 NCT03186989 去重，不能把两篇论文当作两项独立随机试验。
+
+### [Clinical Efficacy, Safety and Imaging Effects of Oral Valiltramiprosate in APOEε4/ε4 Homozygotes with Early Alzheimer's Disease: Results of the Phase III, Randomized, Double-Blind, Placebo-Controlled, 78-Week APOLLOE4 Trial](https://pubmed.ncbi.nlm.nih.gov/41015981/)
+
+Drugs · 2025 · 研究 · 临床AD
+
+**APOLLOE4 · 口服 Aβ 寡聚体抑制剂 III 期试验**　研究纳入 325 名 APOE ε4 纯合的早期 AD 参与者。78 周时，valiltramiprosate 在总体疗效分析中未显著改善主要认知终点 ADAS-Cog13，影像分析显示海马萎缩较慢。
+
+**解读边界**　预设轻度认知障碍亚组的部分临床结果仅达到名义显著性，尚需独立验证，也不能外推至其他基因型。
+
+### [Clinical, imaging and blood biomarker outcomes in a Phase 3 clinical trial of tau aggregation inhibitor hydromethylthionine mesylate in mild cognitive impairment and mild to moderate dementia due to Alzheimer's disease](https://pubmed.ncbi.nlm.nih.gov/41570392/)
+
+Journal of Prevention of Alzheimer’s Disease · 2026 · 研究 · 临床AD
+
+**HMTM · 口服 tau 聚集抑制剂 III 期试验**　598 名 Aβ-PET 阳性参与者入组。52 周时，HMTM 与对照组在认知和日常生活能力两个共同主要终点上均未显著分离。随后所有组均接受 HMTM。
+
+**解读边界**　作者认为对照物可能存在症状效应。延迟起始阶段的轻度认知障碍亚组信号及影像变化，不能代替原随机对照阶段的主要终点。
+
+### [Ultrasound Blood-Brain Barrier Opening and Aducanumab in Alzheimer's Disease](https://pubmed.ncbi.nlm.nih.gov/38169490/)
+
+NEJM · 2024 · 研究 · AD病理
+
+**聚焦超声与抗体递送 · 血脑屏障开放研究**　在 3 名接受 aducanumab 的参与者中，研究比较同一人双侧对应脑区。暂时开放血脑屏障的一侧在 PET 上呈现数值更大的 Aβ 负荷降幅。
+
+**解读边界**　同一个体的脑区对照适合提出局部递送假设。只有 3 位独立参与者，不能把脑区数当作样本量，也不能据此判断长期认知结局或安全性。
+
+### [Safety, tolerability, and efficacy estimate of evoked gamma oscillation in mild to moderate Alzheimer's disease](https://pubmed.ncbi.nlm.nih.gov/38515445/)
+
+Frontiers in Neurology · 2024 · 研究 · 临床AD
+
+**OVERTURE · γ 节律声光刺激随机假刺激对照试验**　76 名轻中度 AD 参与者入组。半年随访主要评估安全性与耐受性，MADCOMS、CDR-SB 和 ADAS-Cog14 的组间差异均未达显著，部分次要指标出现信号。
+
+**解读边界**　试验缺乏充分检验临床疗效的统计功效。不能据名义显著的次要终点认定疗效，也不能据阴性结果排除可能效应。
+
+### [Effects of 52 weeks of precuneus rTMS in Alzheimer's disease patients: a randomized trial](https://pubmed.ncbi.nlm.nih.gov/40176122/)
+
+Alzheimer’s Research & Therapy · 2025 · 研究 · 临床AD
+
+**楔前叶重复经颅磁刺激 · 随机假刺激对照试验**　48 名轻中度 AD 患者随机分组。52 周时，刺激组的 CDR-SB 估计恶化幅度小于假刺激组。基线默认模式网络连接较强与较好的治疗反应相关。
+
+**解读边界**　只有 32 人完成研究，31 名入组者来自既往 24 周研究的延长随访。网络特征对疗效差异的预测价值仍需在独立多中心人群中检验。
+
+### [Home-based transcranial photobiomodulation improves cognitive function in mild cognitive impairment due to Alzheimer's disease: A randomized, double-blind, placebo-controlled confirmatory trial](https://pubmed.ncbi.nlm.nih.gov/42024020/)
+
+Journal of Alzheimer’s Disease · 2026 · 研究 · MCI
+
+**经颅光生物调节 · 随机双盲安慰对照试验**　研究纳入 80 名按临床标准判定为 AD 所致轻度认知障碍的参与者。第 13 周，干预组韩文版蒙特利尔认知评估量表（MoCA-K）得分变化优于安慰对照组。
+
+**解读边界**　短期认知测验不能确定痴呆转化率是否降低。研究也未证明长期功能获益或假设的细胞代谢机制。
+
+### [Structured vs Self-Guided Multidomain Lifestyle Interventions for Global Cognitive Function: The US POINTER Randomized Clinical Trial](https://pubmed.ncbi.nlm.nih.gov/40720610/)
+
+JAMA · 2025 · 研究 · 认知下降
+
+**US POINTER · 多领域生活方式随机对照试验**　2,111 名认知下降风险较高的老年人接受两年结构化或自我指导的生活方式干预。两组的综合认知得分均上升，结构化组每年的平均增幅比自我指导组多 0.0290 个标准差。
+
+**解读边界**　两组都接受干预。主要结局为认知量表变化，未直接检验 AD 发病率，也未证明由 AI 个性化分配干预能够增益。
+
+### [Alzheimer's disease drug development pipeline: 2026](https://pubmed.ncbi.nlm.nih.gov/42095064/)
+
+Alzheimers Dement (N Y) · 2026 · 综述 · AD 相关
+
+**2026 年药物管线年报**　作者以 2026 年 1 月 1 日为观察点，按在研药物口径识别 158 种药物、192 项试验，包括影响疾病过程以及针对症状的研究。
+
+**解读边界**　该截面不含全年新增。不能拿全部历史登记、不同分期次数或本网站的非药物研究与其直接比较。
+
+### [Evaluation of amyloid change as a surrogate for cognitive decline: demonstration in individual-level data from the A4 study of solanezumab](https://pubmed.ncbi.nlm.nih.gov/41700142/)
+
+Alzheimers Dement (N Y) · 2026 · 研究 · AD 相关
+
+**A4 个体数据与替代终点**　在 A4 研究 812 名参与者的资料中应用工具变量和中介分析。由于病程变化及药物对淀粉样负荷的影响有限，估计精度不足。
+
+**解读边界**　不能确认淀粉样蛋白变化可以替代临床终点。与 A4 主报告来自同一试验，需跨多个独立试验检验。
+
+### [Two Phase 3 Trials of Gantenerumab in Early Alzheimer's Disease](https://pubmed.ncbi.nlm.nih.gov/37966285/)
+
+N Engl J Med · 2023 · 研究 · AD 相关
+
+**GRADUATE I 与 II · 随机试验**　早期 AD 的两项 III 期试验中，gantenerumab 组在第 116 周的淀粉样斑块负荷较低，临床量表未显示显著减缓衰退。
+
+**解读边界**　一个药物的试验结果不能直接推及全部抗体。影像靶向变化和临床获益需要不同的检验。
+
+### [Valacyclovir Treatment of Early Symptomatic Alzheimer Disease: The VALAD Randomized Clinical Trial](https://pubmed.ncbi.nlm.nih.gov/41405855/)
+
+JAMA · 2026 · 研究 · AD 相关
+
+**VALAD · 抗病毒治疗随机试验**　120 名 HSV 血清抗体阳性的早期有症状 AD 参与者随机分组。78 周时伐昔洛韦组的主要认知结局比安慰剂组恶化更多。
+
+**解读边界**　这是 HSV 阳性患者的治疗试验。它与带状疱疹疫苗的预防研究涉及不同病毒、干预、人群与结局，不能彼此替代。
+
+### [A digital twin methodology using retrospective patient data for sample size reduction in Alzheimer's disease clinical trials](https://pubmed.ncbi.nlm.nih.gov/42046101/)
+
+Alzheimers Res Ther · 2026 · 研究 · AD 相关
+
+**试验数字孪生与预测辅助推断**　基于符合特定试验入组条件的 ADNI 参与者模拟 18 个月试验。在假设治疗使衰退减缓 25.00%、把握度为 90.00% 时，估算所需样本量减少 9.50% 至 19.00%。
+
+**解读边界**　数字来自模型模拟。真实试验在失访、诊疗变化及跨中心误差下能否节省同等样本仍待验证。
+
+### [Digital memory assessments and plasma pTau217 enable efficient preclinical Alzheimer's trials](https://pubmed.ncbi.nlm.nih.gov/41653883/)
+
+J Prev Alzheimers Dis · 2026 · 研究 · AD 相关
+
+**数字记忆测评与血浆 pTau217 双重富集**　在认知正常、淀粉样蛋白阳性的老年人中，两类信息联合可选出进展较快的人群。论文中的预防试验样本量估计由每组 3,252 人降至 818 人。
+
+**解读边界**　这是富集后样本量的统计估算。最快进展者未必对治疗最敏感，还应核算筛查失败和代表性损失。
+
+### [Endophenotype-based in silico network medicine discovery combined with insurance record data mining identifies sildenafil as a candidate drug for Alzheimer's disease](https://pubmed.ncbi.nlm.nih.gov/35572351/)
+
+Nature Aging · 2021 · 研究 · 临床AD
+
+**网络医学与保险理赔回顾**　疾病网络将西地那非列为候选，研究在覆盖 723 万人的保险数据中观察到用药与较低 AD 诊断风险相关。
+
+**解读边界**　用药适应证和患者构成会影响比较。观察关联无法证明预防作用。作者后来更正了对照设计的表述。
+
+[正式更正](https://doi.org/10.1038/s43587-023-00396-z)　作者更正了观察性研究设计的描述，删除了声称采用新使用者主动对照设计的措辞。
+
+### [No association between initiation of phosphodiesterase-5 inhibitors and risk of incident Alzheimer's disease and related dementia: results from the Drug Repurposing for Effective Alzheimer's Medicines study](https://pubmed.ncbi.nlm.nih.gov/36330433/)
+
+Brain Communications · 2022 · 研究 · 混合终点
+
+**主动对照与倾向评分匹配**　DREAM 研究在肺高血压患者中比较两类新开始使用的药物，四种分析均未发现 PDE5 抑制剂降低 AD 及相关痴呆风险的明确证据。
+
+**解读边界**　人群、药物类别和复合终点与既有西地那非研究不同，解读差异要先对齐研究问题。
+
+### [High-throughput target trial emulation for Alzheimer's disease drug repurposing with real-world data](https://pubmed.ncbi.nlm.nih.gov/38081829/)
+
+Nature Communications · 2023 · 研究 · 临床AD
+
+**高通量目标试验模拟**　两个大型医疗数据库用于模拟数千种药物的目标试验。在平衡基线协变量方面，深度倾向评分模型并非总能胜过逻辑回归。
+
+**解读边界**　已测变量平衡仍无法消除未测混杂。大规模筛选还需多重比较控制和独立复现。
+
+### [Associations of semaglutide with first-time diagnosis of Alzheimer's disease in patients with type 2 diabetes: Target trial emulation using nationwide real-world data in the US](https://pubmed.ncbi.nlm.nih.gov/39445596/)
+
+Alzheimer’s & Dementia · 2024 · 研究 · 临床AD
+
+**电子病历目标试验模拟**　研究在 1,094,761 名既往无 AD 诊断的 2 型糖尿病患者中模拟七项目标试验，观察到司美格鲁肽与三年内较少的首次 AD 诊断相关。
+
+**解读边界**　研究关注首次诊断记录，未检验已有症状者的病程是否减慢。残余混杂和就诊频率可能影响结果。
+
+### [Efficacy and safety of oral semaglutide 14 mg (flexible dose) in early-stage symptomatic Alzheimer's disease (evoke and evoke+): two phase 3, randomised, placebo-controlled trials](https://pubmed.ncbi.nlm.nih.gov/41865758/)
+
+The Lancet · 2026 · 研究 · 临床AD
+
+**临床参照 · 随机对照试验**　evoke 与 evoke+ 两项 III 期试验共随机分配 3,808 名早期有症状的 AD 患者。104 周 CDR-SB 变化未显示口服司美格鲁肽相较安慰剂能减缓进展。
+
+**解读边界**　该试验检验已患病人群的治疗效果，不能直接回答糖尿病患者首次 AD 诊断的预防问题。
+
+### [Deep contrastive learning framework identifies cell-type-specific drug targets in Alzheimer's disease](https://pubmed.ncbi.nlm.nih.gov/42382038/)
+
+Alzheimer’s & Dementia: DADM · 2026 · 研究 · 基础研究
+
+**细胞类型特异性对比学习**　alzCL 整合脑组织单核转录组与蛋白互作图，对不同细胞类型的 AD 相关基因分别排序，再结合药物靶点关系提出候选。
+
+**解读边界**　基因关联预测与药物临床获益相距甚远。验证应排查训练网络和已知靶点标签的重叠。
+
+### [RepurposeAD: Knowledge Graph-Guided LLM Reasoning for Alzheimer's Drug Repurposing](https://pubmed.ncbi.nlm.nih.gov/43093334/)
+
+Pharmaceuticals · 2026 · 研究 · 基础研究
+
+**知识图谱与大语言模型**　RepurposeAD 将多跳路径检索、试验信息和文献证据结合，用大语言模型汇总依据并重排候选，在 1,847 条药物与疾病关联上评测。
+
+**解读边界**　已知关联的排名不能估计新试验成功率。需按时间截断图谱与文献并检查预训练知识泄漏。
+
+### [Prediction of Cognitive Decline for Enrichment of Alzheimer's Disease Clinical Trials](https://pubmed.ncbi.nlm.nih.gov/35841241/)
+
+Journal of Prevention of Alzheimer’s Disease · 2022 · 研究 · 混合终点
+
+**认知下降预测与试验富集**　研究使用 ADNI、NACC、OASIS-3 等来源共 2,098 名参与者的数据，按基线信息预测 24 或 48 个月内 CDR-SB 变化，并估计筛选高风险者对试验样本量的影响。
+
+**解读边界**　更可能进展不代表治疗获益更大。只纳入高风险者可能降低试验结果的适用范围。
+
+### [Using AI-generated digital twins to boost clinical trial efficiency in Alzheimer's disease](https://pubmed.ncbi.nlm.nih.gov/41281734/)
+
+Alzheimer’s & Dementia: TRCI · 2025 · 研究 · 混合终点
+
+**数字孪生与预后协变量调整**　模型基于 6,736 人的历史数据预测安慰剂下的临床变化，在 AWARE 试验中将预测作为协变量，部分认知结局的残差方差有所降低。
+
+**解读边界**　方差降低不支持直接取消随机对照组。迁移到新试验前须锁定训练数据和分析方案。
+
+### [AI-guided patient stratification improves outcomes and efficiency in the AMARANTH Alzheimer's Disease clinical trial](https://pubmed.ncbi.nlm.nih.gov/40675957/)
+
+Nature Communications · 2025 · 研究 · 临床AD
+
+**预后模型与事后分层**　AMARANTH 试验总体未观察到认知获益。研究者用基线预后模型重新分层，在较早期且预计进展慢的亚组中观察到治疗相关信号。
+
+**解读边界**　事后亚组容易受多重比较影响。应在独立试验中预先指定分层规则和治疗交互检验。
+
+## 治疗安全
+
+### [Artificial Intelligence Assistive Software Tool for Automated Detection and Quantification of Amyloid-Related Imaging Abnormalities](https://pubmed.ncbi.nlm.nih.gov/38345816/)
+
+JAMA Netw Open · 2024 · 研究 · AD 相关
+
+**AI 辅助影像阅片**　16 名放射科医师交叉阅读 199 组来自 aducanumab 试验的基线与随访 MRI。AI 辅助下，水肿型和出血型淀粉样蛋白相关影像异常（ARIA）的检测表现均有提升。
+
+**解读边界**　回顾性读片研究测量检出表现。不能据此断言临床严重事件下降，需按治疗药物、扫描协议和医院另做验证。
+
+[正式更正](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2856236)　期刊说明生产过程中误删了利益冲突披露，后补回相关任职、持股等信息，并在方法中明确工具厂商为 icometrix。通知未报告读片结果变动。
+
+### [Eligibility for Anti-Amyloid Therapies in Patients With Biomarker-Confirmed Atypical Alzheimer Disease Phenotypes](https://pubmed.ncbi.nlm.nih.gov/42555876/)
+
+Neurology · 2026 · 研究 · AD 相关
+
+**非典型 AD 的入组外推**　对 184 名经标志物确认的非典型 AD 患者回顾性套用试验和使用标准，多数不符合资格。简易精神状态检查评分是重要排除因素。
+
+**解读边界**　单中心的理论入选性推演。排除标准对不同表型影响可能不同，既不能推断被排除者不会受益，也不支持自动放宽标准。
+
+## 症状与生活
+
+### [Brexpiprazole for the Treatment of Agitation in Alzheimer Dementia: A Randomized Clinical Trial](https://pubmed.ncbi.nlm.nih.gov/37930669/)
+
+JAMA Neurol · 2023 · 研究 · AD 相关
+
+**激越症状的安慰剂对照试验**　阿尔茨海默病痴呆伴激越的人群中，研究报告 brexpiprazole 组 12 周时激越量表评分改善多于安慰剂组。
+
+**解读边界**　主要结局是激越症状，不能解读为记忆改善或延缓神经退行。短期组间差异不能替代完整长期安全评估。
+
+## 预防与风险
+
+### [Herpes zoster vaccination and incident dementia in Canada: an analysis of natural experiments](https://pubmed.ncbi.nlm.nih.gov/41579903/)
+
+Lancet Neurol · 2026 · 研究 · 全因痴呆
+
+**加拿大自然实验**　加拿大团队利用出生日期对应的公共接种资格门槛，报告获得带状疱疹疫苗资格与较少新发痴呆诊断相关。
+
+**解读边界**　需分别估计资格效应与实际接种效应。局部门槛、接种差异、诊断记录和跨省比较影响解释，另有方法学质疑。
+
+### [Natural experiments of herpes zoster vaccination: Quantifying the implied vaccine effectiveness against dementia](https://pubmed.ncbi.nlm.nih.gov/42754179/)
+
+Brain Behav Immun · 2026 · 研究 · 全因痴呆
+
+**对接种资格自然实验的敏感性检验**　研究者将资格效应与实际接种差异结合，发现一些研究隐含的保护幅度难以解释，提出独立复核的必要性。
+
+**解读边界**　属于对估计和可解释性的学术讨论，并无正式撤稿含义。群体趋势和局部门槛估计的目标不同。按 2026 年在线版标示，卷期标为 2027 年。
+
+### [Suvorexant Acutely Decreases Tau Phosphorylation and Aβ in the Human CNS](https://pubmed.ncbi.nlm.nih.gov/36897120/)
+
+Ann Neurol · 2023 · 研究 · 认知正常人群
+
+**睡眠相关干预的急性标志物试验**　38 名认知正常参与者的随机试验中，研究者观察到 suvorexant 对脑脊液部分 Aβ 和 tau 磷酸化指标的短时间影响，不同位点并不一致。
+
+**解读边界**　急性生物标志物反应不足以估计长期认知获益、预防效果或 AD 患者疗效。
+
+### [Hearing intervention versus health education control to reduce cognitive decline in older adults with hearing loss in the USA (ACHIEVE): a multicentre, randomised controlled trial](https://pubmed.ncbi.nlm.nih.gov/37478886/)
+
+Lancet · 2023 · 研究 · 老年认知变化
+
+**ACHIEVE · 听力与认知随机试验**　听力干预与健康教育对比，合并队列的三年总体认知变化未见显著组间差异。预设敏感性分析提示两个招募来源的效应有差异。
+
+**解读边界**　总样本与不同风险人群的结果应分开。听力改善也可能影响测量过程，无法据此推断 AD 发病率下降。
+
+## 新疗法探索
+
+### [Senolytic therapy in mild Alzheimer's disease: a phase 1 feasibility trial](https://pubmed.ncbi.nlm.nih.gov/37679434/)
+
+Nat Med · 2023 · 研究 · AD 相关
+
+**细胞衰老相关干预 · I 期可行性**　5 名早期有症状的 AD 参与者完成 12 周开放标签研究。研究者在其中 4 人的脑脊液检测到一种研究用药，认知及影像次要结局相对基线未见显著变化。
+
+**解读边界**　极小样本且无平行对照。可检测到药物不等于已改变相关病理或临床进程。
+
+### [Allogeneic mesenchymal stem cell therapy with laromestrocel in mild Alzheimer's disease: a randomized controlled phase 2a trial](https://pubmed.ncbi.nlm.nih.gov/40065171/)
+
+Nat Med · 2025 · 研究 · AD 相关
+
+**异体间充质细胞治疗 · IIa 期**　轻度 AD 的随机、双盲、安慰剂对照研究考察 laromestrocel。作者报告早期安全性结果及部分脑体积等探索指标的有利信号。
+
+**解读边界**　小样本、多组比较，合并干预组的影像结果不能直接解释为确定的长期认知或生活功能获益。
+
+### [ADAMANT: a placebo-controlled randomized phase 2 study of AADvac1, an active immunotherapy against pathological tau in Alzheimer's disease](https://pubmed.ncbi.nlm.nih.gov/37117834/)
+
+Nat Aging · 2021 · 研究 · AD 相关
+
+**ADAMANT · tau 主动免疫**　为期 24 个月的 II 期随机试验报告 AADvac1 引起抗体反应。安全性和耐受性为主要目标，全样本的认知和功能测验未见显著治疗效应。
+
+**解读边界**　免疫反应本身并不回答临床疗效问题。探索性亚组结果需预先定义并独立验证。
+
+### [Post hoc analysis of ADAMANT, a phase 2 clinical trial of active tau immunotherapy with AADvac1 in patients with Alzheimer's disease, positive for plasma p-tau217](https://pubmed.ncbi.nlm.nih.gov/39580468/)
+
+Alzheimers Res Ther · 2024 · 研究 · AD 相关
+
+**ADAMANT · 标志物亚组再分析**　对 ADAMANT 试验中血浆 p-tau217 升高的参与者做事后分析，报告部分神经退行和炎症相关标志物信号。
+
+**解读边界**　与主论文共享试验人群。按事后筛选的亚组寻找信号不能改变原全样本的统计结果。
+
 ## 诊断智能体
 
 ### [AD-CARE: A Criteria-guided LLM Agent Framework for Alzheimer's Disease Dementia Assessment from Heterogeneous Routine Clinical Data](https://arxiv.org/abs/2603.25322v2)
@@ -727,90 +1235,6 @@ Journal of Alzheimer’s Disease · 2024 · 研究 · 临床AD
 **遗传交互与非线性集成**　研究将遗传位点间的交互特征加入非线性集成模型，在交叉验证和独立留出集上比所比较的传统多基因风险评分更好地区分晚发 AD。
 
 **解读边界**　仍需按祖源和家系检查泛化，同时在每个训练折内完成交互特征筛选。
-
-## 药物与试验
-
-### [Endophenotype-based in silico network medicine discovery combined with insurance record data mining identifies sildenafil as a candidate drug for Alzheimer's disease](https://pubmed.ncbi.nlm.nih.gov/35572351/)
-
-Nature Aging · 2021 · 研究 · 临床AD
-
-**网络医学与保险理赔回顾**　疾病网络将西地那非列为候选，研究在覆盖 723 万人的保险数据中观察到用药与较低 AD 诊断风险相关。
-
-**解读边界**　用药适应证和患者构成会影响比较。观察关联无法证明预防作用。作者后来更正了对照设计的表述。
-
-[正式更正](https://doi.org/10.1038/s43587-023-00396-z)　作者更正了观察性研究设计的描述，删除了声称采用新使用者主动对照设计的措辞。
-
-### [No association between initiation of phosphodiesterase-5 inhibitors and risk of incident Alzheimer's disease and related dementia: results from the Drug Repurposing for Effective Alzheimer's Medicines study](https://pubmed.ncbi.nlm.nih.gov/36330433/)
-
-Brain Communications · 2022 · 研究 · 混合终点
-
-**主动对照与倾向评分匹配**　DREAM 研究在肺高血压患者中比较两类新开始使用的药物，四种分析均未发现 PDE5 抑制剂降低 AD 及相关痴呆风险的明确证据。
-
-**解读边界**　人群、药物类别和复合终点与既有西地那非研究不同，解读差异要先对齐研究问题。
-
-### [High-throughput target trial emulation for Alzheimer's disease drug repurposing with real-world data](https://pubmed.ncbi.nlm.nih.gov/38081829/)
-
-Nature Communications · 2023 · 研究 · 临床AD
-
-**高通量目标试验模拟**　两个大型医疗数据库用于模拟数千种药物的目标试验。在平衡基线协变量方面，深度倾向评分模型并非总能胜过逻辑回归。
-
-**解读边界**　已测变量平衡仍无法消除未测混杂。大规模筛选还需多重比较控制和独立复现。
-
-### [Associations of semaglutide with first-time diagnosis of Alzheimer's disease in patients with type 2 diabetes: Target trial emulation using nationwide real-world data in the US](https://pubmed.ncbi.nlm.nih.gov/39445596/)
-
-Alzheimer’s & Dementia · 2024 · 研究 · 临床AD
-
-**电子病历目标试验模拟**　研究在 1,094,761 名既往无 AD 诊断的 2 型糖尿病患者中模拟七项目标试验，观察到司美格鲁肽与三年内较少的首次 AD 诊断相关。
-
-**解读边界**　研究关注首次诊断记录，未检验已有症状者的病程是否减慢。残余混杂和就诊频率可能影响结果。
-
-### [Efficacy and safety of oral semaglutide 14 mg (flexible dose) in early-stage symptomatic Alzheimer's disease (evoke and evoke+): two phase 3, randomised, placebo-controlled trials](https://pubmed.ncbi.nlm.nih.gov/41865758/)
-
-The Lancet · 2026 · 研究 · 临床AD
-
-**临床参照 · 随机对照试验**　evoke 与 evoke+ 两项 III 期试验共随机分配 3,808 名早期有症状的 AD 患者。104 周 CDR-SB 变化未显示口服司美格鲁肽相较安慰剂能减缓进展。
-
-**解读边界**　该试验检验已患病人群的治疗效果，不能直接回答糖尿病患者首次 AD 诊断的预防问题。
-
-### [Deep contrastive learning framework identifies cell-type-specific drug targets in Alzheimer's disease](https://pubmed.ncbi.nlm.nih.gov/42382038/)
-
-Alzheimer’s & Dementia: DADM · 2026 · 研究 · 基础研究
-
-**细胞类型特异性对比学习**　alzCL 整合脑组织单核转录组与蛋白互作图，对不同细胞类型的 AD 相关基因分别排序，再结合药物靶点关系提出候选。
-
-**解读边界**　基因关联预测与药物临床获益相距甚远。验证应排查训练网络和已知靶点标签的重叠。
-
-### [RepurposeAD: Knowledge Graph-Guided LLM Reasoning for Alzheimer's Drug Repurposing](https://pubmed.ncbi.nlm.nih.gov/43093334/)
-
-Pharmaceuticals · 2026 · 研究 · 基础研究
-
-**知识图谱与大语言模型**　RepurposeAD 将多跳路径检索、试验信息和文献证据结合，用大语言模型汇总依据并重排候选，在 1,847 条药物与疾病关联上评测。
-
-**解读边界**　已知关联的排名不能估计新试验成功率。需按时间截断图谱与文献并检查预训练知识泄漏。
-
-### [Prediction of Cognitive Decline for Enrichment of Alzheimer's Disease Clinical Trials](https://pubmed.ncbi.nlm.nih.gov/35841241/)
-
-Journal of Prevention of Alzheimer’s Disease · 2022 · 研究 · 混合终点
-
-**认知下降预测与试验富集**　研究使用 ADNI、NACC、OASIS-3 等来源共 2,098 名参与者的数据，按基线信息预测 24 或 48 个月内 CDR-SB 变化，并估计筛选高风险者对试验样本量的影响。
-
-**解读边界**　更可能进展不代表治疗获益更大。只纳入高风险者可能降低试验结果的适用范围。
-
-### [Using AI-generated digital twins to boost clinical trial efficiency in Alzheimer's disease](https://pubmed.ncbi.nlm.nih.gov/41281734/)
-
-Alzheimer’s & Dementia: TRCI · 2025 · 研究 · 混合终点
-
-**数字孪生与预后协变量调整**　模型基于 6,736 人的历史数据预测安慰剂下的临床变化，在 AWARE 试验中将预测作为协变量，部分认知结局的残差方差有所降低。
-
-**解读边界**　方差降低不支持直接取消随机对照组。迁移到新试验前须锁定训练数据和分析方案。
-
-### [AI-guided patient stratification improves outcomes and efficiency in the AMARANTH Alzheimer's Disease clinical trial](https://pubmed.ncbi.nlm.nih.gov/40675957/)
-
-Nature Communications · 2025 · 研究 · 临床AD
-
-**预后模型与事后分层**　AMARANTH 试验总体未观察到认知获益。研究者用基线预后模型重新分层，在较早期且预计进展慢的亚组中观察到治疗相关信号。
-
-**解读边界**　事后亚组容易受多重比较影响。应在独立试验中预先指定分层规则和治疗交互检验。
 
 ## 影像与鉴别
 

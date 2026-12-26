@@ -2,6 +2,226 @@
 
 以下是研究设计建议，尚未证明效果、首创性或临床价值。
 
+## 同一项试验拆成五篇论文，Agent 会把证据算五次吗？
+
+**公开资料可启动**　主论文、影像子研究、开放延长期和事后亚组可能来自同一批参与者。引用多并不保证独立复现。
+
+**已有工作**　MAPTRx 与 BIIB080 PET 来自同一试验。NLI4CT 检验试验文本推断，尚需考查跨报告的证据独立性。
+
+**假设**　先让模型构建试验、参与者集合、时间窗和终点的关系图，再合成结论，能减少重复计数，且不过度合并真正独立的试验。
+
+**实验设计**　从 30 个可公开核对的试验家族起步。以 NCT 号为种子，加入同药不同试验和同试验多报告，遮住编号构成困难版。只用原文明确的重叠关系作标签，其余允许未知。按药物和试验家族同时隔离。对每题加一份重复报告或独立反例。
+
+**基线**　去重 DOI、规则解析 NCT、标题相似度、同预算检索增强模型和图推断 Agent。
+
+**评价**　独立试验数绝对误差、错误合并率、重复后结论翻转率、证据引用准确率。以试验家族为单位自助抽样。
+
+**停止条件**　若去掉编号后优势消失，贡献仅限标识符抽取。若漏掉独立反例的损失超过去重收益，保留检索端提示，不自动汇总。
+
+**对照阅读**　[MAPTRx / BIIB080 · tau 反义寡核苷酸 Ib 期随机试验](https://pubmed.ncbi.nlm.nih.gov/37095250/)、[BIIB080 · tau PET 亚研究与开放延长期](https://pubmed.ncbi.nlm.nih.gov/37902726/)、[A4 个体数据与替代终点](https://pubmed.ncbi.nlm.nih.gov/41700142/)、[ADAMANT · tau 主动免疫](https://pubmed.ncbi.nlm.nih.gov/37117834/)、[ADAMANT · 标志物亚组再分析](https://pubmed.ncbi.nlm.nih.gov/39580468/)
+
+**数据入口**　[ClinicalTrials.gov](https://clinicaltrials.gov/data-api/how-download-study-records)、[AACT · ClinicalTrials.gov 关系数据库](https://aact.ctti-clinicaltrials.org/landing)
+
+**评测先例**　[NLI4CT · 临床试验推理与证据定位](https://aclanthology.org/2023.emnlp-main.1041/)、[NLI4CT-P · 试验陈述扰动评测](https://aclanthology.org/2024.semeval-1.271/)
+
+## Agent 能否识别新闻标题与主要终点之间的落差？
+
+**公开资料可启动**　主要终点未达时，次要指标、某个剂量组或标志物仍可能出现信号。模型应当保留真实信号并限定范围。
+
+**已有工作**　GRADUATE 与 AL002 提供影像或靶点改变而临床主要结局阴性的实例。TrialScope-AD 提供初始题型。
+
+**假设**　先锁定预注册比较对象和时间窗，能够减少模型将探索性发现改写为试验成功的错误。
+
+**实验设计**　按原始登记、最后一个揭盲前版本、主论文、企业披露顺序逐步给证据。对照颠倒出现顺序的版本。保留多重性、非劣效和共同主要终点的特殊规则。缺少预先计划则拒绝判定。按干预家族留出。
+
+**基线**　登记字段规则、全文长上下文、标准 RAG、先提取后核对的 Agent。
+
+**评价**　主要终点判定宏 F1、次要信号保留率、错误宣称获益率、双题全对率、单条证据核查成本。
+
+**停止条件**　仅在有明显否定词的样本获益或所有声明都被拒绝，说明模型尚未理解终点层级。
+
+**对照阅读**　[GRADUATE I 与 II · 随机试验](https://pubmed.ncbi.nlm.nih.gov/37966285/)、[AL002 · 小胶质细胞 TREM2 激动抗体 II 期随机试验](https://pubmed.ncbi.nlm.nih.gov/41787076/)、[A4 · 临床前 AD III 期随机试验](https://pubmed.ncbi.nlm.nih.gov/37458272/)、[APOLLOE4 · 口服 Aβ 寡聚体抑制剂 III 期试验](https://pubmed.ncbi.nlm.nih.gov/41015981/)、[HMTM · 口服 tau 聚集抑制剂 III 期试验](https://pubmed.ncbi.nlm.nih.gov/41570392/)
+
+**数据入口**　[ClinicalTrials.gov](https://clinicaltrials.gov/data-api/how-download-study-records)、[AACT · ClinicalTrials.gov 关系数据库](https://aact.ctti-clinicaltrials.org/landing)
+
+**评测先例**　[NLI4CT · 临床试验推理与证据定位](https://aclanthology.org/2023.emnlp-main.1041/)、[NLI4CT-P · 试验陈述扰动评测](https://aclanthology.org/2024.semeval-1.271/)
+
+## 候选药物排得很高，下一关最可能缺什么证据？
+
+**公开资料可启动**　计算结合、酶活、脑内暴露、安全性和临床获益分属不同问题。验证经费有限时，最有价值的输出可能是缺口清单。
+
+**已有工作**　MolOrgGPT 展示计算筛选，RL-GraphVAE 有体外指标。MoleculeNet 的 BBBP 与 BACE 标签无法直接判断 AD 临床获益。
+
+**假设**　让 Agent 给每个结论绑定证据层次和来源，可以在保留已知实验结果的同时降低跨层夸大。
+
+**实验设计**　从论文与公开数据集构建带出处的候选档案。遮去某个已知证据层，配上条件不匹配的近似研究作为干扰。按分子骨架、靶点家族和时间分割，独立报告缺少数据与实验阴性。第一阶段只检验对已发表材料的理解。
+
+**基线**　文本相似度、结构化规则、普通 RAG、同预算多证据 Agent。
+
+**评价**　缺口发现宏 F1、错误跃迁率、拒答覆盖曲线、按机制分层的引用准确率。
+
+**停止条件**　若规则与 Agent 表现相当，保留规则。恢复被遮蔽证据的能力不能外推为发现新分子的能力。
+
+**对照阅读**　[RL-GraphVAE · 分子生成与体外验证](https://doi.org/10.1021/acs.jcim.6c02233)、[MolOrgGPT · 大模型与强化学习](https://doi.org/10.1021/acs.jcim.5c02400)、[PyRMD · tau 聚集虚拟筛查](https://doi.org/10.1007/s11030-023-10645-3)、[LLM 智能体 · 候选药物证据归纳](https://doi.org/10.1038/s44401-026-00074-3)
+
+**数据入口**　[ChEMBL](https://www.ebi.ac.uk/chembl/)、[BindingDB](https://bindingdb.org/rwd/bind/info.jsp)、[RCSB Protein Data Bank](https://www.rcsb.org/docs/general-help/computed-structure-models-and-rcsborg)、[TREAT-AD · Target Enabling Resources](https://adknowledgeportal.synapse.org/Explore/Target%20Enabling%20Resources)
+
+**评测先例**　[MoleculeNet · BACE](https://pmc.ncbi.nlm.nih.gov/articles/PMC5868307/)、[MoleculeNet · BBBP](https://doi.org/10.1039/C7SC02664A)、[TDC · ADMET Benchmark Group](https://tdcommons.ai/benchmark/admet_group/overview/)、[CASF-2016 · 结构评分基准](https://pubmed.ncbi.nlm.nih.gov/30481020/)
+
+## 让智能体主动寻找能推翻候选药物的独立证据
+
+**公开资料可启动**　同一队列多次发表会让关联显得更稳。对照定义或入组时点变动后，药物排序也可能改变。
+
+**已有工作**　布美他尼和 PDE5 抑制剂都有结果不一致的人群研究。现有药物重定位评测常以已知关联为标签。
+
+**假设**　要求来源、数据库、入组年份和对照药物尽量独立，比要求找出更多支持性论文，更容易发现对照不匹配和效应漂移。
+
+**实验设计**　先把资料截在提名日，再出示后续支持、阴性或终点不匹配报告。先标人群与结局是否可比，再标是否改变判断。做药物名称盲化、等长文献包和未发表后续的删失分析。
+
+**基线**　文献频数、按新近度检索、BM25、支持与反对各检索一次、独立性约束的 Agent。
+
+**评价**　关键反证召回率、错误推翻率、独立队列数误差、校准与单位成本。
+
+**停止条件**　若去掉作者和药物名字后优势消失，说明模型可能在利用记忆。无法确认数据库重叠时只能报告区间。
+
+**对照阅读**　[APOE 分层 · 转录组逆转与模型验证](https://doi.org/10.1038/s43587-021-00122-7)、[Medicare · 独立药物流行病学复核](https://doi.org/10.1002/alz.13872)、[网络医学与保险理赔回顾](https://pubmed.ncbi.nlm.nih.gov/35572351/)、[主动对照与倾向评分匹配](https://pubmed.ncbi.nlm.nih.gov/36330433/)、[ChatGPT · 提名后跨队列复核](https://doi.org/10.1038/s41746-024-01038-3)
+
+**数据入口**　[AlzGPS · AD 多组学与药物重定位](https://alzgps.lerner.ccf.org/about/)、[Broad Drug Repurposing Hub](https://repo-hub.broadinstitute.org/repurposing)、[All of Us Research Program](https://www.researchallofus.org/data-tools/data-access/)
+
+**评测先例**　[RepurposeAD · AD 药物关联排序](https://pmc.ncbi.nlm.nih.gov/articles/PMC13806546/)、[AD-KG · 多来源药物证据排序](https://pmc.ncbi.nlm.nih.gov/articles/PMC9804117/)、[TxGNN · 零样本药物重定位](https://www.nature.com/articles/s41591-024-03233-x)
+
+## 固定十个名额，能否覆盖更多独立机制？
+
+**需数据审计**　靶点按论文数量排列时，重复的通路和共享的脑组织样本可能挤占探索空间。
+
+**已有工作**　已有 AlzKB 多样性检索和 LLM 靶点排序。这里关注跨证据源的独立性和预算下的增量。
+
+**假设**　在相同验证预算下，限制重复样本与机制集中度能提高未来独立证据的覆盖面。
+
+**实验设计**　按供体来源和基因集合归并已有证据。冻结候选集与可见时间，固定十个名额。按研究中心、脑区、数据源留出。另设频率匹配对照，后续没有独立研究时记为未观察。
+
+**基线**　随机匹配、引文热度、遗传证据排序、图模型、多样性重排和证据约束 Agent。
+
+**评价**　独立证据覆盖数、前十名重复率、稳定性、缺失率和不同人群的覆盖差距。
+
+**停止条件**　若所谓多样性只来自改变通路本体粒度，或牺牲绝大多数可重复证据，不将其作为优先级标准。
+
+**对照阅读**　[检索增强大模型 · 靶点两两比较](https://doi.org/10.64898/2025.12.28.25343106)、[AlzKB · 兼顾预测与机制多样性](https://doi.org/10.1186/s13040-026-00550-4)、[细胞类型特异性对比学习](https://pubmed.ncbi.nlm.nih.gov/42382038/)、[多尺度网络 · 靶点与药物排序](https://doi.org/10.1021/acs.jcim.6c03396)、[PRISM-ML · 多组学与主动对照](https://doi.org/10.1093/bib/bbaf623)
+
+**数据入口**　[Agora · AD 候选靶点与人类组学证据](https://agora.adknowledgeportal.org/about)、[AD Knowledge Portal](https://help.adknowledgeportal.org/apd/access-data)、[IADRP · 国际 AD 与相关痴呆研究项目库](https://www.nia.nih.gov/research/resource/international-alzheimers-and-related-dementias-research-portfolio-iadrp)、[Open Targets Platform](https://platform-docs.opentargets.org/data-access)、[SEA-AD](https://brain-map.org/consortia/sea-ad/our-data)
+
+**评测先例**　[DRIAD · 药物相关表达与病理分期](https://www.nature.com/articles/s41467-021-21330-0)、[AD-KG · 多来源药物证据排序](https://pmc.ncbi.nlm.nih.gov/articles/PMC9804117/)
+
+## 组合疗法的增益能否与背景治疗分开？
+
+**公开资料可启动**　联合组优于安慰剂、在背景治疗上增加收益、两个成分存在交互作用，是三个不同的命题。
+
+**已有工作**　Coated-LLM 报告体外信号，细胞网络研究给出动物证据。临床登记中也出现背景抗体加第二项干预的设计。
+
+**假设**　先解析随机化单元与对照臂，再允许生成结论，可降低无设计依据的协同判断。
+
+**实验设计**　在已公开试验中标出各臂、共同背景治疗与终点。构造平行单药、加用、析因三类合成对照图。拿掉一个比较臂，测模型是否撤回对应命题。只检验可识别性，不生成用药方案。
+
+**基线**　固定逻辑表、对照臂字符串匹配、图匹配、普通语言模型。
+
+**评价**　可识别性准确率、错误协同断言率、删臂后的正确撤回率、结构提取错误率。
+
+**停止条件**　如果给定正确对照图后语言模型没有额外收益，就采用透明规则，把模型限于抽取。
+
+**对照阅读**　[Coated-LLM · 联合用药假设](https://doi.org/10.1016/j.isci.2025.113984)、[细胞类型网络 · 联合用药动物验证](https://doi.org/10.1016/j.cell.2025.06.035)、[多任务深度学习 · 神经元验证](https://doi.org/10.1016/j.isci.2022.105678)
+
+**数据入口**　[AACT · ClinicalTrials.gov 关系数据库](https://aact.ctti-clinicaltrials.org/landing)、[ClinicalTrials.gov](https://clinicaltrials.gov/data-api/how-download-study-records)、[AlzPED · 临床前疗效数据库](https://www.nia.nih.gov/research/resource/alzheimers-disease-preclinical-efficacy-database-alzped)
+
+**评测先例**　[NLI4CT-P · 试验陈述扰动评测](https://aclanthology.org/2024.semeval-1.271/)、[NLI4CT · 临床试验推理与证据定位](https://aclanthology.org/2023.emnlp-main.1041/)
+
+## AI 阅片检出更多影像异常，工作流是否更安全？
+
+**需临床合作**　罕见严重事件的漏检和过度召回都可能带来负担。读片准确率无法直接量化处置延误。
+
+**已有工作**　已有多读者 ARIA 研究和影像风险因素报告。需要测量从读片到经医师确认的时间与复核负担。
+
+**假设**　在固定复核资源下，加入不确定性提示比单纯输出阳性分数更能缩短重要事件的确认时间。
+
+**实验设计**　先用合成队列模拟基线发生率和排队压力。真实验证须按人、机构、扫描序列和药物隔离，采用独立盲法复核，再做不影响患者处置的前瞻性静默测试。
+
+**基线**　现有人工工作流、固定阈值辅助和相同容量的优先排序。
+
+**评价**　每千次扫描漏检、额外复核、确认延迟分布、校准及站点间最差表现。严重事件另列置信区间。
+
+**停止条件**　在外院或低发生率条件下积压、漏检或不公平显著增加时，不进入临床干预阶段。
+
+**对照阅读**　[AI 辅助影像阅片](https://pubmed.ncbi.nlm.nih.gov/38345816/)、[多奈单抗安全性 · 试验二次分析](https://pubmed.ncbi.nlm.nih.gov/40063015/)、[常规诊疗中的 ARIA · 回顾性风险建模](https://pubmed.ncbi.nlm.nih.gov/43129880/)、[TRAILBLAZER-ALZ 6 · 随机比较抗体给药方案](https://pubmed.ncbi.nlm.nih.gov/40172303/)
+
+**数据入口**　[ClinicalTrials.gov](https://clinicaltrials.gov/data-api/how-download-study-records)、[ADNI](https://adni.loni.usc.edu/data-samples/adni-data/)
+
+**评测先例**　[Cross-Dataset Evaluation of Dementia Progression](https://doi.org/10.1002/hbm.70280)、[NACC · Research Reproducibility](https://arxiv.org/abs/2505.23852)
+
+## 数字孪生节约的样本量，会不会被更多筛查失败抵消？
+
+**需数据审计**　筛选快速进展者可能降低入组人数，却增加筛查成本并改变研究人群。数字孪生调整则依赖跨队列稳定性。
+
+**已有工作**　数字测评和 pTau217 有富集估算，预测协变量可降低部分残差方差。二者应在同一目标人群和成本下比较。
+
+**假设**　当筛查失败和缺失模态有成本时，不额外排除参与者的预后调整在某些场景更有吸引力。
+
+**实验设计**　先做带已知零效应与异质效应的模拟。固定起始就诊人群、随访长度和总预算，比较全部入组、预后富集与调整。按试验留出、交叉拟合，设置失访和分布漂移。
+
+**基线**　未经调整的随机比较、传统协变量、混合效应模型、机器学习预后分数。
+
+**评价**　I 类错误、把握度、区间覆盖率、每名入组者筛查人数、总代价、最弱亚组覆盖。
+
+**停止条件**　若模型不控制 I 类错误或外部试验中收益消失，则取消节省样本量的主张。
+
+**对照阅读**　[试验数字孪生与预测辅助推断](https://pubmed.ncbi.nlm.nih.gov/42046101/)、[数字记忆测评与血浆 pTau217 双重富集](https://pubmed.ncbi.nlm.nih.gov/41653883/)、[数字孪生与预后协变量调整](https://pubmed.ncbi.nlm.nih.gov/41281734/)、[预后模型与事后分层](https://pubmed.ncbi.nlm.nih.gov/40675957/)、[非典型 AD 的入组外推](https://pubmed.ncbi.nlm.nih.gov/42555876/)
+
+**数据入口**　[CPAD · Critical Path for Alzheimer’s Disease](https://c-path.org/tools-platforms/critical-path-for-alzheimers-disease-cpad-database/)、[ADNI](https://adni.loni.usc.edu/data-samples/adni-data/)、[A4 / LEARN](https://www.a4studydata.org/)、[EPAD · 欧洲阿尔茨海默病预防研究](https://ep-ad.org/index.php/open-source-data/)
+
+**评测先例**　[TADPOLE](https://tadpole.grand-challenge.org/Data/)、[TOP · 临床试验结局预测](https://pmc.ncbi.nlm.nih.gov/articles/PMC9024011/)
+
+## 神经调控的个体化收益，能否排除安慰和练习效应？
+
+**需临床合作**　设备依从性、假刺激可辨识度和重复测验会共同影响结局，基线网络相关性可能只预测预后。
+
+**已有工作**　小型 rTMS、光刺激、声光刺激研究在随访窗与主要目标上不同，无法直接给技术排名。
+
+**假设**　只有在独立随机试验中重复出现的基线特征与治疗交互，才可作为下一轮分层的依据。
+
+**实验设计**　先审查登记的假刺激、盲法评估和主要终点。获得授权后预注册基线特征，整项试验留出。干预后依从性单列，不作基线入组条件。对照无治疗交互的合成数据。
+
+**基线**　总体平均效应模型、单一交互项、因果森林和固定流程。
+
+**评价**　交互检验校准、外测效应方向、跨设备稳定性、失访敏感性和参与者负担。
+
+**停止条件**　若信号只出现在依从者或缺乏盲法的中心，就归为探索性发现，暂停个体化效果主张。
+
+**对照阅读**　[楔前叶重复经颅磁刺激 · 随机假刺激对照试验](https://pubmed.ncbi.nlm.nih.gov/40176122/)、[经颅光生物调节 · 随机双盲安慰对照试验](https://pubmed.ncbi.nlm.nih.gov/42024020/)、[OVERTURE · γ 节律声光刺激随机假刺激对照试验](https://pubmed.ncbi.nlm.nih.gov/38515445/)、[ACHIEVE · 听力与认知随机试验](https://pubmed.ncbi.nlm.nih.gov/37478886/)
+
+**数据入口**　[ClinicalTrials.gov](https://clinicaltrials.gov/data-api/how-download-study-records)、[AACT · ClinicalTrials.gov 关系数据库](https://aact.ctti-clinicaltrials.org/landing)
+
+**评测先例**　[NLI4CT · 临床试验推理与证据定位](https://aclanthology.org/2023.emnlp-main.1041/)、[TOP · 临床试验结局预测](https://pmc.ncbi.nlm.nih.gov/articles/PMC9024011/)
+
+## 把家庭真正关心的变化带进试验终点
+
+**需临床合作**　量表差异和照护者感知的日常功能可能不同。只看认知分会遗漏激越、睡眠、独立性和照护时间。
+
+**已有工作**　症状试验与生活方式试验回答不同问题。照护语言模型的回答质量也不能替代家庭获益。
+
+**假设**　让多语种模型把日记中的具体事件映射到预设功能域，并允许信息不足，有望提高变化报告的可核查性。
+
+**实验设计**　先用虚构的多语家庭日记，控制同一事件的说话人、时间与情绪。第二阶段经伦理审批，取得本人和照护者同意，盲法对照独立评估和负担记录。按家庭及语言拆分。
+
+**基线**　关键词词典、固定量表映射、单轮大模型与保留出处的长期记忆 Agent。
+
+**评价**　事件召回、虚构率、跨语言一致性、与独立评估的变化相关性、报告耗时和撤回执行率。
+
+**停止条件**　若主要捕捉的是叙事风格或照护者情绪，不能将其作为临床终点。
+
+**对照阅读**　[激越症状的安慰剂对照试验](https://pubmed.ncbi.nlm.nih.gov/37930669/)、[US POINTER · 多领域生活方式随机对照试验](https://pubmed.ncbi.nlm.nih.gov/40720610/)、[照护者混合方法评估](https://doi.org/10.2196/79975)、[DemenCare · 人工评分](https://arxiv.org/abs/2612.41344v1)
+
+**数据入口**　[HRS-HCAP](https://hrs.isr.umich.edu/data-products/hcap)、[LASI-DAD](https://www.alzheimersdata.org/lasi-dad)、[ClinicalTrials.gov](https://clinicaltrials.gov/data-api/how-download-study-records)
+
+**评测先例**　[CaregiverBench](https://caregiverbench.org/how-it-works)、[DemenCare](https://arxiv.org/abs/2612.41344)
+
 ## 新证据出现时，Agent 该改哪一句？
 
 **优先验证**　同一药物的新试验，可能只改变某一类患者和某一种结局的判断。优先做这项，因为只需公开文献信息就能试验。

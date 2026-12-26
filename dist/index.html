@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f1f7ff">
-<meta name="description" content="Cortex Atlas 是一份中文阿尔茨海默病 AI 研究图谱。查阅大模型、智能体、临床与组学研究，找到数据集、评测基准和可检验的研究提案。">
+<meta name="description" content="Cortex Atlas 是一份中文阿尔茨海默病 AI 研究图谱。查阅大模型、智能体、药物发现、新疗法、临床试验与组学研究，找到数据集、评测基准和可检验的研究提案。">
 <title>阿尔茨海默病 AI 研究图谱 · Cortex Atlas</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="atlas.css">
+<script defer src="therapy.js"></script>
 <script defer src="atlas.js"></script>
 </head>
 <body>
@@ -16,8 +17,8 @@
 <nav aria-label="主导航"><a class="navindex" href="#focus">研究索引</a><a href="#insights">突破方向</a><a href="#methods">方法与边界</a><a class="github" href="https://github.com/ChaoYue0307/cortex-atlas" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库">GitHub</a><a class="code" aria-label="源码下载" href="#repo"><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg><span>源码下载</span></a></nav>
 </div></header>
 <main>
-<div class="hero"><div class="wrap"><h1>阿尔茨海默病 <em>AI</em> 研究图谱</h1><p>大模型与智能体如何改变早筛、诊断、病程预测和照护？</p>
-<div class="date"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M7 3v4m10-4v4"/></svg><a href="#updates" title="查看更新记录">更新于 <time id="stamp"></time>　›</a></div>
+<div class="hero"><div class="wrap"><h1>阿尔茨海默病 <em>AI</em> 研究图谱</h1><p>从早筛到药物发现，大模型与智能体能改变什么？</p>
+<div class="date"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M7 3v4m10-4v4"/></svg><a href="#updates" title="查看更新记录">更新于 <time id="stamp"></time></a></div>
 </div></div>
 <section class="wrap" id="catalog" aria-label="研究检索">
 <div class="tabs" id="tabs"></div>
@@ -26,6 +27,10 @@
 <select id="topic" aria-label="按方向筛选"></select><select id="year" aria-label="按年份或类型筛选"></select>
 <button class="iconbtn" id="save" title="只看本机收藏" aria-label="只看本机收藏" aria-pressed="false"></button>
 <button class="iconbtn" id="download" title="导出筛选结果为 CSV" aria-label="导出筛选结果为 CSV"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg></button>
+</div>
+<div id="trialMore" class="filters" hidden>
+<select id="purpose" aria-label="研究目的"></select><select id="status" aria-label="登记状态"></select>
+<select id="posted" aria-label="结果披露"></select><select id="allocation" aria-label="分组设计"></select>
 </div>
 <div id="note"></div><div id="message" role="status" aria-live="polite">正在载入研究索引…</div>
 <div id="table"></div><div id="pager"></div>

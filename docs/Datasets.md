@@ -1,5 +1,197 @@
 # 数据资源
 
+## [Agora · AD 候选靶点与人类组学证据](https://agora.adknowledgeportal.org/about)
+
+**地区**　跨研究
+
+**模态**　Targets、Transcriptomics、Proteomics、Metabolomics
+
+**用途**　汇总 AMP-AD、TREAT-AD 等研究团队提名的候选靶点与人类多组学证据，适合追踪提名理由和不同证据是否一致。
+
+**申请**　公开浏览，下载遵循各数据源条款
+
+**使用限制**　提名不代表已验证的治疗靶点。用提名作为标签时，须从输入中过滤同一批提名、汇总分和引用来源。
+
+## [TREAT-AD · Target Enabling Resources](https://adknowledgeportal.synapse.org/Explore/Target%20Enabling%20Resources)
+
+**地区**　美国主导
+
+**模态**　Targets、Evidence、Structure
+
+**用途**　AD Knowledge Portal 中的靶点研究资源目录按靶点、报告类型和团队标注资料，可筛选 TREAT-AD 的整套报告与单项证据。
+
+**申请**　公开目录，各报告按原链接访问
+
+**使用限制**　目录也收录其他计划。报告数量受研究投入和公开进度影响，不能据此给靶点临床潜力排名。
+
+## [AlzPED · 临床前疗效数据库](https://www.nia.nih.gov/research/resource/alzheimers-disease-preclinical-efficacy-database-alzped)
+
+**地区**　跨研究
+
+**模态**　Preclinical、Evidence、Metadata
+
+**用途**　整合已发表和未发表的 AD 候选疗法临床前研究，可检视研究设计披露、结果方向与跨研究一致性。
+
+**申请**　美国国家老龄研究所提供公开检索入口
+
+**使用限制**　收录未发表研究仍不能消除发表偏倚。区分独立研究与同一实验的多次报告，动物结果不能直接外推人体。
+
+## [Model AD Explorer](https://modeladexplorer.org/about)
+
+**地区**　美国主导
+
+**模态**　Preclinical、Phenotype、Transcriptomics
+
+**用途**　AD Knowledge Portal 生态中的模型表型平台。可比较不同模型与人类 AD 的表型和表达变化，检查研究结论的适用范围。
+
+**申请**　公开浏览汇总，原始研究另查权限
+
+**使用限制**　相同表型可能来自不同机制。跨物种相关性不能单独证明疾病机制或疗效可迁移。
+
+## [AlzGPS · AD 多组学与药物重定位](https://alzgps.lerner.ccf.org/about/)
+
+**地区**　美国、跨研究
+
+**模态**　Omics、Network、Genetics、Trial
+
+**用途**　克利夫兰诊所提供的疾病网络资源，将 AD 相关基因、组学数据和试验信息联系起来，可追溯重定位假设的证据来源。
+
+**申请**　公开浏览，下载按原始来源许可
+
+**使用限制**　同一论文或队列可能出现在不同证据层。按原研究去重并检查更新时间，网络关联不足以判定因果。
+
+## [AlzPipeline · Clinical Trial Observatory](https://alzpipeline.com/)
+
+**地区**　全球
+
+**模态**　Trial、Registry、Targets
+
+**用途**　基于 ClinicalTrials.gov 的 AD 与相关痴呆试验目录，补充药物、研究方向及试验特征注释，可分析不同阶段的项目分布。
+
+**申请**　公开浏览登记试验与项目注释
+
+**使用限制**　与 ClinicalTrials.gov、AACT 同源。以登记号去重，注意同一药物的多项试验及持续更新的招募状态。
+
+## [CPAD · Critical Path for Alzheimer’s Disease](https://c-path.org/tools-platforms/critical-path-for-alzheimers-disease-cpad-database/)
+
+**地区**　跨试验
+
+**模态**　Trial、Clinical、Cognition、Genetics
+
+**用途**　按共同数据标准整理 36 项 AD 和 MCI 试验的 12,811 人资料，含认知量表、合并用药与部分遗传信息，可用于跨试验预后验证。
+
+**申请**　向 C-Path 申请受控访问
+
+**使用限制**　治疗臂及生物标志物数据有限。先确认各试验可用分组，在整项试验留出的条件下评估，勿将汇总人群视为单一随机试验。
+
+## [EPAD · 欧洲阿尔茨海默病预防研究](https://ep-ad.org/index.php/open-source-data/)
+
+**地区**　欧洲
+
+**模态**　Clinical、Cognition、Imaging、CSF
+
+**用途**　欧洲预防研究的纵向队列，可结合随访信息和神经影像研究潜在试验人群的认知轨迹与入组标准。
+
+**申请**　经 AD Workbench 申请工作区和数据权限
+
+**使用限制**　观察队列不提供随机治疗效应。数据、影像和生物样本的申请范围不同，建模前核实同一人同一时间窗的覆盖。
+
+## [IADRP · 国际 AD 与相关痴呆研究项目库](https://www.nia.nih.gov/research/resource/international-alzheimers-and-related-dementias-research-portfolio-iadrp)
+
+**地区**　全球
+
+**模态**　Funding、Metadata、Research
+
+**用途**　国际研究项目与投入记录可用于追踪转化研究的资助分布，识别项目扎堆或证据长期缺失的方向。
+
+**申请**　通过 NIA 公共资源页进入
+
+**使用限制**　收录范围取决于参与资助方和更新时间。投资规模与治疗效果是两个不同问题，跨年度统计还需排除重复项目。
+
+## [Open Targets Platform](https://platform-docs.opentargets.org/data-access)
+
+**地区**　全球
+
+**模态**　Targets、Genetics、Evidence
+
+**用途**　跨病种靶点与疾病关联证据库。可对照 AD 专病提名与遗传、文献等来源，分析证据一致性和覆盖范围。
+
+**申请**　公开网页、API 和按版本下载
+
+**使用限制**　综合分数并非疗效概率。聚合证据与训练标签可能同源，应按原始来源和发布日期隔离。
+
+## [ChEMBL](https://www.ebi.ac.uk/chembl/)
+
+**地区**　全球
+
+**模态**　Molecule、Bioactivity、Targets
+
+**用途**　跨病种人工整理的小分子与生物活性资料，适合建立可追溯到原始实验文献的分子性质基线。
+
+**申请**　公开查询、下载与网络服务
+
+**使用限制**　同一分子可能有多条条件和单位不同的测量。先核对实验类型、重复来源和分子骨架，分子活性无法代表 AD 疗效。
+
+## [BindingDB](https://bindingdb.org/rwd/bind/info.jsp)
+
+**地区**　全球
+
+**模态**　Molecule、Affinity、Targets
+
+**用途**　跨病种蛋白质与小分子结合亲和力记录，含文献发表及数据库整理时间，可检验模型能否预测后期收录的数据。
+
+**申请**　公开检索与下载
+
+**使用限制**　出版时间与入库时间含义不同。不同数据库可能转载同一条测量，需按分子、靶点和原始文献联合查重。
+
+## [RCSB Protein Data Bank](https://www.rcsb.org/docs/general-help/computed-structure-models-and-rcsborg)
+
+**地区**　全球
+
+**模态**　Structure、Protein、Ligand
+
+**用途**　跨病种生物大分子结构入口，区分实验结构与另行整合的计算结构模型，适合审查结构证据来源和相似性。
+
+**申请**　公开检索，按来源核对使用与引用条款
+
+**使用限制**　相似蛋白和重复结构可能出现在多个条目。按结构家族与发布日期划分，计算模型不可充当独立实验真值。
+
+## [Broad Drug Repurposing Hub](https://repo-hub.broadinstitute.org/repurposing)
+
+**地区**　美国、跨病种
+
+**模态**　Drug、Targets、Indication
+
+**用途**　汇总已批准药物、临床试验药物及部分研究化合物，含适应证和机制注释，便于区分药物历史用途与新假设。
+
+**申请**　化合物元数据采用 CC BY 4.0，实验结果另查
+
+**使用限制**　药物在其他适应证获批不能证明在 AD 中有效。历史注释可能包含预测期之后的用途，需锁定版本。
+
+## [Connectivity Map · LINCS L1000（GSE92742）](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92742)
+
+**地区**　美国、跨病种
+
+**模态**　Transcriptomics、Drug、Signature
+
+**用途**　收录培养细胞对不同干预的表达响应，可研究药物相关表达特征与 AD 队列特征之间的统计关系。
+
+**申请**　公共数据经 NCBI GEO 获取
+
+**使用限制**　重复测量与汇总特征不能跨集合复用。细胞背景差异明显，表达方向相反不能直接解释为临床治疗获益。
+
+## [AACT · ClinicalTrials.gov 关系数据库](https://aact.ctti-clinicaltrials.org/landing)
+
+**地区**　全球
+
+**模态**　Trial、Registry、Text
+
+**用途**　跨病种试验登记关系库，整理纳排条件、干预、终点和汇总结果，支持用历史快照复现特定日期可见的 AD 试验信息。
+
+**申请**　公开快照下载，云端查询按平台要求注册
+
+**使用限制**　与 ClinicalTrials.gov 同源，无法独立验证其登记信息。若预测未来结果，要排除事后录入的结果、终止原因及修订字段。
+
 ## [ADNI](https://adni.loni.usc.edu/data-samples/adni-data/)
 
 **地区**　美国、加拿大

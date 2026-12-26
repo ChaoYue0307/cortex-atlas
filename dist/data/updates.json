@@ -1,12 +1,38 @@
 [
   {
     "date": "2026-12-27",
+    "title": "药物发现、新疗法与临床试验",
+    "summary": "新增 51 篇精选文献、16 项数据资源、11 项评测和 10 个提案。23 条研究路径连接药物提名、转化风险、临床对照和非药物干预。TrialScope-AD 提供 12 组临床证据判断题。",
+    "note": "ClinicalTrials.gov 处理日期为 2026-12-22，按目的和病名筛入 2,205 条登记。新增 4 项正式更正说明，分别涉及资助、作者单位、停药标准数据及利益冲突与方法披露。未将企业公告或登记状态视为疗效确证。",
+    "links": [
+      [
+        "专题与出处",
+        "https://github.com/ChaoYue0307/cortex-atlas/blob/main/docs/Therapies.md"
+      ],
+      [
+        "登记筛选方法",
+        "https://github.com/ChaoYue0307/cortex-atlas/blob/main/docs/Registry.md"
+      ],
+      [
+        "TrialScope-AD",
+        "https://github.com/ChaoYue0307/cortex-atlas/tree/main/txpilot"
+      ]
+    ]
+  },
+  {
+    "date": "2026-12-27",
     "title": "首版发布与核查基线",
     "summary": "收录 118 篇精选文献，其中 70 篇进入大模型与智能体专题。另有 34 项数据资源、32 项评测和 16 个研究提案。10,243 条候选题录可单独检索。",
     "note": "两篇精选文献附正式更正。Fang 等的更正涉及对照设计描述，TRIPOD+AI 的更正涉及作者单位。两类影响分开说明。",
     "links": [
-      ["Fang 等的更正", "https://www.nature.com/articles/s43587-023-00396-z"],
-      ["TRIPOD+AI 的更正", "https://www.bmj.com/content/385/bmj.q902"]
+      [
+        "Fang 等的更正",
+        "https://www.nature.com/articles/s43587-023-00396-z"
+      ],
+      [
+        "TRIPOD+AI 的更正",
+        "https://www.bmj.com/content/385/bmj.q902"
+      ]
     ]
   }
 ]

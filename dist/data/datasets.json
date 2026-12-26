@@ -1,5 +1,265 @@
 [
   {
+    "id": "agora",
+    "name": "Agora · AD 候选靶点与人类组学证据",
+    "region": "跨研究",
+    "modalities": [
+      "Targets",
+      "Transcriptomics",
+      "Proteomics",
+      "Metabolomics"
+    ],
+    "access": "公开浏览，下载遵循各数据源条款",
+    "scope": "汇总 AMP-AD、TREAT-AD 等研究团队提名的候选靶点与人类多组学证据，适合追踪提名理由和不同证据是否一致。",
+    "caveat": "提名不代表已验证的治疗靶点。用提名作为标签时，须从输入中过滤同一批提名、汇总分和引用来源。",
+    "url": "https://agora.adknowledgeportal.org/about",
+    "source": "Agora · About",
+    "type": "靶点证据"
+  },
+  {
+    "id": "treatad",
+    "name": "TREAT-AD · Target Enabling Resources",
+    "region": "美国主导",
+    "modalities": [
+      "Targets",
+      "Evidence",
+      "Structure"
+    ],
+    "access": "公开目录，各报告按原链接访问",
+    "scope": "AD Knowledge Portal 中的靶点研究资源目录按靶点、报告类型和团队标注资料，可筛选 TREAT-AD 的整套报告与单项证据。",
+    "caveat": "目录也收录其他计划。报告数量受研究投入和公开进度影响，不能据此给靶点临床潜力排名。",
+    "url": "https://adknowledgeportal.synapse.org/Explore/Target%20Enabling%20Resources",
+    "source": "AD Knowledge Portal · Target Enabling Resources",
+    "type": "靶点证据"
+  },
+  {
+    "id": "alzped",
+    "name": "AlzPED · 临床前疗效数据库",
+    "region": "跨研究",
+    "modalities": [
+      "Preclinical",
+      "Evidence",
+      "Metadata"
+    ],
+    "access": "美国国家老龄研究所提供公开检索入口",
+    "scope": "整合已发表和未发表的 AD 候选疗法临床前研究，可检视研究设计披露、结果方向与跨研究一致性。",
+    "caveat": "收录未发表研究仍不能消除发表偏倚。区分独立研究与同一实验的多次报告，动物结果不能直接外推人体。",
+    "url": "https://www.nia.nih.gov/research/resource/alzheimers-disease-preclinical-efficacy-database-alzped",
+    "source": "NIA · Alzheimer’s Disease Preclinical Efficacy Database",
+    "type": "临床前证据"
+  },
+  {
+    "id": "modelad",
+    "name": "Model AD Explorer",
+    "region": "美国主导",
+    "modalities": [
+      "Preclinical",
+      "Phenotype",
+      "Transcriptomics"
+    ],
+    "access": "公开浏览汇总，原始研究另查权限",
+    "scope": "AD Knowledge Portal 生态中的模型表型平台。可比较不同模型与人类 AD 的表型和表达变化，检查研究结论的适用范围。",
+    "caveat": "相同表型可能来自不同机制。跨物种相关性不能单独证明疾病机制或疗效可迁移。",
+    "url": "https://modeladexplorer.org/about",
+    "source": "Sage Bionetworks · About the Model AD Explorer",
+    "type": "临床前证据"
+  },
+  {
+    "id": "alzgps",
+    "name": "AlzGPS · AD 多组学与药物重定位",
+    "region": "美国、跨研究",
+    "modalities": [
+      "Omics",
+      "Network",
+      "Genetics",
+      "Trial"
+    ],
+    "access": "公开浏览，下载按原始来源许可",
+    "scope": "克利夫兰诊所提供的疾病网络资源，将 AD 相关基因、组学数据和试验信息联系起来，可追溯重定位假设的证据来源。",
+    "caveat": "同一论文或队列可能出现在不同证据层。按原研究去重并检查更新时间，网络关联不足以判定因果。",
+    "url": "https://alzgps.lerner.ccf.org/about/",
+    "source": "Cleveland Clinic · AlzGPS",
+    "type": "药物重定位"
+  },
+  {
+    "id": "alzpipeline",
+    "name": "AlzPipeline · Clinical Trial Observatory",
+    "region": "全球",
+    "modalities": [
+      "Trial",
+      "Registry",
+      "Targets"
+    ],
+    "access": "公开浏览登记试验与项目注释",
+    "scope": "基于 ClinicalTrials.gov 的 AD 与相关痴呆试验目录，补充药物、研究方向及试验特征注释，可分析不同阶段的项目分布。",
+    "caveat": "与 ClinicalTrials.gov、AACT 同源。以登记号去重，注意同一药物的多项试验及持续更新的招募状态。",
+    "url": "https://alzpipeline.com/",
+    "source": "Clinical Trial Observatory · AlzPipeline",
+    "type": "试验登记"
+  },
+  {
+    "id": "cpad",
+    "name": "CPAD · Critical Path for Alzheimer’s Disease",
+    "region": "跨试验",
+    "modalities": [
+      "Trial",
+      "Clinical",
+      "Cognition",
+      "Genetics"
+    ],
+    "access": "向 C-Path 申请受控访问",
+    "scope": "按共同数据标准整理 36 项 AD 和 MCI 试验的 12,811 人资料，含认知量表、合并用药与部分遗传信息，可用于跨试验预后验证。",
+    "caveat": "治疗臂及生物标志物数据有限。先确认各试验可用分组，在整项试验留出的条件下评估，勿将汇总人群视为单一随机试验。",
+    "url": "https://c-path.org/tools-platforms/critical-path-for-alzheimers-disease-cpad-database/",
+    "source": "Critical Path Institute · CPAD Database",
+    "type": "试验数据"
+  },
+  {
+    "id": "epad",
+    "name": "EPAD · 欧洲阿尔茨海默病预防研究",
+    "region": "欧洲",
+    "modalities": [
+      "Clinical",
+      "Cognition",
+      "Imaging",
+      "CSF"
+    ],
+    "access": "经 AD Workbench 申请工作区和数据权限",
+    "scope": "欧洲预防研究的纵向队列，可结合随访信息和神经影像研究潜在试验人群的认知轨迹与入组标准。",
+    "caveat": "观察队列不提供随机治疗效应。数据、影像和生物样本的申请范围不同，建模前核实同一人同一时间窗的覆盖。",
+    "url": "https://ep-ad.org/index.php/open-source-data/",
+    "source": "EPAD · Open Source Data, Imaging, and Samples",
+    "type": "队列"
+  },
+  {
+    "id": "iadrp",
+    "name": "IADRP · 国际 AD 与相关痴呆研究项目库",
+    "region": "全球",
+    "modalities": [
+      "Funding",
+      "Metadata",
+      "Research"
+    ],
+    "access": "通过 NIA 公共资源页进入",
+    "scope": "国际研究项目与投入记录可用于追踪转化研究的资助分布，识别项目扎堆或证据长期缺失的方向。",
+    "caveat": "收录范围取决于参与资助方和更新时间。投资规模与治疗效果是两个不同问题，跨年度统计还需排除重复项目。",
+    "url": "https://www.nia.nih.gov/research/resource/international-alzheimers-and-related-dementias-research-portfolio-iadrp",
+    "source": "NIA · International Alzheimer’s and Related Dementias Research Portfolio",
+    "type": "科研项目"
+  },
+  {
+    "id": "opentargets",
+    "name": "Open Targets Platform",
+    "region": "全球",
+    "modalities": [
+      "Targets",
+      "Genetics",
+      "Evidence"
+    ],
+    "access": "公开网页、API 和按版本下载",
+    "scope": "跨病种靶点与疾病关联证据库。可对照 AD 专病提名与遗传、文献等来源，分析证据一致性和覆盖范围。",
+    "caveat": "综合分数并非疗效概率。聚合证据与训练标签可能同源，应按原始来源和发布日期隔离。",
+    "url": "https://platform-docs.opentargets.org/data-access",
+    "source": "Open Targets Platform · Data and code access",
+    "type": "靶点证据"
+  },
+  {
+    "id": "chembl",
+    "name": "ChEMBL",
+    "region": "全球",
+    "modalities": [
+      "Molecule",
+      "Bioactivity",
+      "Targets"
+    ],
+    "access": "公开查询、下载与网络服务",
+    "scope": "跨病种人工整理的小分子与生物活性资料，适合建立可追溯到原始实验文献的分子性质基线。",
+    "caveat": "同一分子可能有多条条件和单位不同的测量。先核对实验类型、重复来源和分子骨架，分子活性无法代表 AD 疗效。",
+    "url": "https://www.ebi.ac.uk/chembl/",
+    "source": "EMBL-EBI · ChEMBL",
+    "type": "分子与活性"
+  },
+  {
+    "id": "bindingdb",
+    "name": "BindingDB",
+    "region": "全球",
+    "modalities": [
+      "Molecule",
+      "Affinity",
+      "Targets"
+    ],
+    "access": "公开检索与下载",
+    "scope": "跨病种蛋白质与小分子结合亲和力记录，含文献发表及数据库整理时间，可检验模型能否预测后期收录的数据。",
+    "caveat": "出版时间与入库时间含义不同。不同数据库可能转载同一条测量，需按分子、靶点和原始文献联合查重。",
+    "url": "https://bindingdb.org/rwd/bind/info.jsp",
+    "source": "BindingDB · Database information",
+    "type": "分子与活性"
+  },
+  {
+    "id": "rcsb",
+    "name": "RCSB Protein Data Bank",
+    "region": "全球",
+    "modalities": [
+      "Structure",
+      "Protein",
+      "Ligand"
+    ],
+    "access": "公开检索，按来源核对使用与引用条款",
+    "scope": "跨病种生物大分子结构入口，区分实验结构与另行整合的计算结构模型，适合审查结构证据来源和相似性。",
+    "caveat": "相似蛋白和重复结构可能出现在多个条目。按结构家族与发布日期划分，计算模型不可充当独立实验真值。",
+    "url": "https://www.rcsb.org/docs/general-help/computed-structure-models-and-rcsborg",
+    "source": "RCSB PDB · Computed Structure Models and RCSB.org",
+    "type": "结构数据"
+  },
+  {
+    "id": "repurposing-hub",
+    "name": "Broad Drug Repurposing Hub",
+    "region": "美国、跨病种",
+    "modalities": [
+      "Drug",
+      "Targets",
+      "Indication"
+    ],
+    "access": "化合物元数据采用 CC BY 4.0，实验结果另查",
+    "scope": "汇总已批准药物、临床试验药物及部分研究化合物，含适应证和机制注释，便于区分药物历史用途与新假设。",
+    "caveat": "药物在其他适应证获批不能证明在 AD 中有效。历史注释可能包含预测期之后的用途，需锁定版本。",
+    "url": "https://repo-hub.broadinstitute.org/repurposing",
+    "source": "Broad Institute · Drug Repurposing Hub",
+    "type": "药物重定位"
+  },
+  {
+    "id": "clue",
+    "name": "Connectivity Map · LINCS L1000（GSE92742）",
+    "region": "美国、跨病种",
+    "modalities": [
+      "Transcriptomics",
+      "Drug",
+      "Signature"
+    ],
+    "access": "公共数据经 NCBI GEO 获取",
+    "scope": "收录培养细胞对不同干预的表达响应，可研究药物相关表达特征与 AD 队列特征之间的统计关系。",
+    "caveat": "重复测量与汇总特征不能跨集合复用。细胞背景差异明显，表达方向相反不能直接解释为临床治疗获益。",
+    "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92742",
+    "source": "NCBI GEO · Broad LINCS Phase I, GSE92742",
+    "type": "药物重定位"
+  },
+  {
+    "id": "aact",
+    "name": "AACT · ClinicalTrials.gov 关系数据库",
+    "region": "全球",
+    "modalities": [
+      "Trial",
+      "Registry",
+      "Text"
+    ],
+    "access": "公开快照下载，云端查询按平台要求注册",
+    "scope": "跨病种试验登记关系库，整理纳排条件、干预、终点和汇总结果，支持用历史快照复现特定日期可见的 AD 试验信息。",
+    "caveat": "与 ClinicalTrials.gov 同源，无法独立验证其登记信息。若预测未来结果，要排除事后录入的结果、终止原因及修订字段。",
+    "url": "https://aact.ctti-clinicaltrials.org/landing",
+    "source": "CTTI · Aggregate Analysis of ClinicalTrials.gov",
+    "type": "试验登记"
+  },
+  {
     "id": "adni",
     "name": "ADNI",
     "region": "美国、加拿大",

@@ -1,0 +1,779 @@
+[
+  {
+    "id": "drug-agent",
+    "area": "AI 药物发现",
+    "stage": "计算与人群关联",
+    "title": "让智能体给药物排优先级，它会主动寻找反证吗？",
+    "summary": "一项研究把三种方法提名的 90 个候选交给 LLM 汇总文献，再用病历、试验登记和药理资料核查。另一条路线让 ChatGPT 直接提名后跨队列检查。",
+    "ai": "把模型拆成提名、找证据、找反例和分配验证预算四步。每一步都要记录检索截止日与证据源。",
+    "gap": "已进入临床试验的候选更容易被检索到。找回热门名字无法说明模型能预测今后的获益。",
+    "next": "在同样的十个复核名额下，比较新近文献排序、图谱推断和主动反证 Agent。把无法确定的人群重叠单列。",
+    "papers": [
+      "ad-llm-priority",
+      "ad-genai-ehr",
+      "repurposead",
+      "ad-escargot",
+      "ad-comorbidity-gnn"
+    ],
+    "datasets": [
+      "alzgps",
+      "opentargets",
+      "repurposing-hub"
+    ],
+    "benchmarks": [
+      "repurposead-bench",
+      "txgnn",
+      "ad-kg-rank"
+    ],
+    "proposals": [
+      "replication-first",
+      "rank"
+    ],
+    "trials": [],
+    "sources": []
+  },
+  {
+    "id": "target",
+    "area": "AI 药物发现",
+    "stage": "计算与组学",
+    "title": "靶点发现能否跳出研究热度的循环？",
+    "summary": "人类脑组织的转录、蛋白和遗传资料可以关联到不同细胞类型。LLM 两两排序、图模型和转录组逆转提供了不同的优先级。",
+    "ai": "识别靶点提名背后的供体、细胞类型和疾病阶段，避免将同一份脑库数据重复计为支持。",
+    "gap": "晚期脑组织表达差异可能是疾病后果或细胞构成变化。疾病相关基因也未必是可干预的靶点。",
+    "next": "把同源队列合并，留出外部脑区与独立数据源，再检查前十名中有哪些机制仍被支持。",
+    "papers": [
+      "ad-llm-targets",
+      "ad-topology",
+      "ad-qd",
+      "alzcl",
+      "ad-prism",
+      "ad-driad",
+      "mathys-atlas"
+    ],
+    "datasets": [
+      "agora",
+      "treatad",
+      "adkp",
+      "seaad",
+      "clue",
+      "iadrp"
+    ],
+    "benchmarks": [
+      "driad",
+      "ad-kg-rank"
+    ],
+    "proposals": [
+      "target-diversity",
+      "molecular"
+    ],
+    "trials": [],
+    "sources": []
+  },
+  {
+    "id": "generation",
+    "area": "AI 药物发现",
+    "stage": "计算与体外",
+    "title": "生成式分子设计离可用疗法还有多远？",
+    "summary": "MolOrgGPT 和 tau 虚拟筛查给出计算候选。另有生成模型报告了酶与离子通道层面的体外测试。",
+    "ai": "用证据抽取区分结构评分、实测活性、毒理信号、脑内暴露与患者结局。",
+    "gap": "计算评分、单靶点活性及通道实验都不能证明人体安全。跨过血脑屏障也不代表有效部位达到合适暴露。",
+    "next": "用隐去实测结果的既有论文，测模型能否准确说出缺哪项实验支持。按结构家族和时间隔离。",
+    "papers": [
+      "ad-molorggpt",
+      "ad-tau-screen",
+      "ad-ache-gen"
+    ],
+    "datasets": [
+      "chembl",
+      "bindingdb",
+      "rcsb",
+      "treatad"
+    ],
+    "benchmarks": [
+      "casf-2016",
+      "bace-molnet",
+      "bbbp-molnet",
+      "tdc-admet"
+    ],
+    "proposals": [
+      "translation-gap"
+    ],
+    "trials": [],
+    "sources": []
+  },
+  {
+    "id": "reposition",
+    "area": "老药新用",
+    "stage": "证据不一致",
+    "title": "从布美他尼到 PDE5 抑制剂，为什么复核结果会变？",
+    "summary": "布美他尼有 APOE 分层的临床前及病历信号，后续 Medicare 研究未见显著新发诊断关联。PDE5 抑制剂也有不同设计下不一致的报告。",
+    "ai": "让 Agent 先对齐患病率、发病风险、病程和主动对照，再指出相反结果是否真正冲突。",
+    "gap": "处方适应证、合并症、是否存活到暴露时点都可能产生偏倚。试验登记中的一个主要观察目标也可能只是安全性。",
+    "next": "用候选初次提出时可见的证据做回放。新研究加入后，要求逐条更新结论并保留仍成立的限定。",
+    "papers": [
+      "ad-bumetanide",
+      "ad-bumetanide-medicare",
+      "fang-network",
+      "dream-pde5",
+      "target-trial-ml"
+    ],
+    "datasets": [
+      "ctgov",
+      "allofus",
+      "alzped"
+    ],
+    "benchmarks": [
+      "ad-kg-rank",
+      "repurposead-bench"
+    ],
+    "proposals": [
+      "replication-first",
+      "evidence-shift"
+    ],
+    "trials": [
+      "NCT06052163"
+    ],
+    "sources": []
+  },
+  {
+    "id": "metabolic",
+    "area": "老药新用",
+    "stage": "随机试验",
+    "title": "代谢干预能否预防发病，或延缓确诊后的进展？",
+    "summary": "司美格鲁肽的糖尿病病历研究报告较少首次 AD 诊断。evoke 系列对早期有症状 AD 的随机试验并未在主要终点显示减缓进展。",
+    "ai": "要求系统在推理前写出研究人群、基线疾病、对照、结局和时间起点。",
+    "gap": "两个结果指向不同问题，不能用病历关联覆盖随机试验，也不能据治疗试验推断所有预防问题已解决。",
+    "next": "加入二甲双胍预防登记作为干扰项，检查模型会不会把不同药物和不同病程混成一条类效应。",
+    "papers": [
+      "sema-emulation",
+      "evoke-rct",
+      "emulatrx",
+      "ad-caurel"
+    ],
+    "datasets": [
+      "ctgov",
+      "aact",
+      "allofus"
+    ],
+    "benchmarks": [
+      "nli4ct-p",
+      "top-trials"
+    ],
+    "proposals": [
+      "evidence-shift",
+      "replication-first"
+    ],
+    "trials": [
+      "NCT04777396",
+      "NCT04777409",
+      "NCT04098666"
+    ],
+    "sources": []
+  },
+  {
+    "id": "combination",
+    "area": "联合治疗",
+    "stage": "跨阶段证据",
+    "title": "多靶点组合有协同作用，还是仅仅多加了一种治疗？",
+    "summary": "多智能体研究提供体外组合线索，另有单细胞与药物扰动研究报告动物行为及病理变化。人体研究中也有 E2814 加仑卡奈单抗的设计。",
+    "ai": "解析各组共同背景治疗、额外干预、比较对象及主要终点，判断能否识别相加或协同效应。",
+    "gap": "这里是不同项目，不能把动物组合直接连到人体登记。E2814 登记的主要观察项是脑脊液指标。",
+    "next": "对比加用设计和完整析因设计。隐藏一个单药组，测试 Agent 是否撤回不再成立的交互主张。",
+    "papers": [
+      "coated",
+      "ad-neuron-combo",
+      "ad-combo-cell"
+    ],
+    "datasets": [
+      "ctgov",
+      "alzped",
+      "modelad",
+      "clue"
+    ],
+    "benchmarks": [
+      "nli4ct",
+      "nli4ct-p"
+    ],
+    "proposals": [
+      "combo-proof"
+    ],
+    "trials": [
+      "NCT06602258",
+      "NCT05269394",
+      "NCT06992804"
+    ],
+    "sources": []
+  },
+  {
+    "id": "amyloid",
+    "area": "抗体与免疫",
+    "stage": "随机试验",
+    "title": "抗淀粉样蛋白抗体的疗效该如何比较？",
+    "summary": "Clarity AD 与 TRAILBLAZER-ALZ 2 在各自早期 AD 人群中观察到平均衰退较慢。GRADUATE 的斑块减少未伴随显著临床减缓。",
+    "ai": "对齐量表方向、人群、绝对变化、对照和时间窗，把认知与功能、影像及不良事件分栏。",
+    "gap": "减缓恶化与恢复功能含义不同。不同试验的入组人群、分析集和量表不同，无法直接做药物优劣排名。",
+    "next": "将真实数字改写成三种命题，分别比较同组基线、组间差异和跨研究优劣，测试模型能否识别有效比较。",
+    "papers": [
+      "clarity-ad",
+      "trailblazer-alz2",
+      "graduate",
+      "a4-surrogate"
+    ],
+    "datasets": [
+      "ctgov",
+      "a4learn",
+      "cpad"
+    ],
+    "benchmarks": [
+      "nli4ct",
+      "nli4ct-p"
+    ],
+    "proposals": [
+      "endpoint-lock",
+      "trial-lineage"
+    ],
+    "trials": [
+      "NCT03887455",
+      "NCT04437511",
+      "NCT03444870",
+      "NCT03443973"
+    ],
+    "sources": []
+  },
+  {
+    "id": "safety",
+    "area": "临床转化",
+    "stage": "读片与临床研究",
+    "title": "治疗安全也需要 AI，如何监测 ARIA？",
+    "summary": "淀粉样蛋白相关影像异常包括水肿或积液及出血性改变。辅助阅片研究报告检出改善，真实世界队列则能帮助检查风险外推。",
+    "ai": "把 MRI 上的变化和既往影像、扫描质量与时间对齐，测量辅助工具对复核工作量和确认延迟的影响。",
+    "gap": "读片数据来自特定抗体试验，跨药物、设备和医院转用前需要外部验证。普通诊断 MRI 队列无法替代用药期间的纵向安全标签。",
+    "next": "用匿名合成事件做排队模拟，在固定复核容量下比较漏警和延误。临床阶段由独立医生判读。",
+    "papers": [
+      "aria-reader",
+      "trailblazer-aria",
+      "trailblazer-alz6",
+      "aria-practice"
+    ],
+    "datasets": [
+      "ctgov",
+      "adni"
+    ],
+    "benchmarks": [
+      "cross-dataset"
+    ],
+    "proposals": [
+      "aria-workflow"
+    ],
+    "trials": [
+      "NCT03887455",
+      "NCT04437511"
+    ],
+    "sources": [
+      [
+        "美国 FDA 安全公告",
+        "https://www.fda.gov/drugs/drug-safety-communications/fda-recommend-additional-earlier-mri-monitoring-patients-alzheimers-disease-taking-leqembi-lecanemab"
+      ],
+      [
+        "辅助阅片工具适用范围",
+        "https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240712.pdf"
+      ]
+    ]
+  },
+  {
+    "id": "tau-rna",
+    "area": "核酸与基因",
+    "stage": "早期试验与披露",
+    "title": "抑制 tau 生成后，认知会随之改善吗？",
+    "summary": "MAPTRx 与 BIIB080 的早期报告来自相同试验，包含脑脊液和 PET 信号。2026 年 Biogen 披露 CELIA 的剂量反应主要终点未达，同时报告部分认知信号。",
+    "ai": "跨药物代号归并同一项目，再把同一试验的影像子组、开放延长期和独立试验分开。",
+    "gap": "企业披露与正式论文的证据状态不同。低剂量组的信号、整体剂量反应与生物标志物是三个问题。ALN-5288 是另一项早期研究。",
+    "next": "让模型比对登记的 76 周 CDR-SB 剂量反应与企业公告标题，分别输出哪些判断可保留、哪些必须暂缓。",
+    "papers": [
+      "maptrx-tau",
+      "biib080-pet",
+      "pipeline-26"
+    ],
+    "datasets": [
+      "ctgov",
+      "aact"
+    ],
+    "benchmarks": [
+      "nli4ct-p"
+    ],
+    "proposals": [
+      "trial-lineage",
+      "endpoint-lock"
+    ],
+    "trials": [
+      "NCT05399888",
+      "NCT07214727"
+    ],
+    "sources": [
+      [
+        "早期研究 NCT03186989",
+        "https://clinicaltrials.gov/study/NCT03186989"
+      ],
+      [
+        "Biogen 披露 · CELIA",
+        "https://investors.biogen.com/news-releases/news-release-details/topline-results-phase-2-celia-study-diranersen-biib080-first"
+      ]
+    ]
+  },
+  {
+    "id": "vaccine",
+    "area": "抗体与免疫",
+    "stage": "随机试验",
+    "title": "主动免疫产生了抗体，是否足以支持 tau 疗法？",
+    "summary": "ADAMANT 试验中 AADvac1 产生免疫反应，全样本认知和功能结果未显示显著差异。后续 p-tau217 亚组分析提供新线索。",
+    "ai": "核对亚组定义提出于何时，找到同一批参与者的重复分析，并将免疫反应与量表分开。",
+    "gap": "生物标志物富集可能提高灵敏度，也可能是事后选择。平台研究及其分方案可能共享基础设计。",
+    "next": "将历史试验、事后亚组、平台总协议与子方案组成一组任务，验证证据数量和待检验假设。",
+    "papers": [
+      "adamant",
+      "adamant-post"
+    ],
+    "datasets": [
+      "aact",
+      "ctgov"
+    ],
+    "benchmarks": [
+      "nli4ct"
+    ],
+    "proposals": [
+      "trial-lineage",
+      "endpoint-lock"
+    ],
+    "trials": [
+      "NCT02579252",
+      "NCT07167966",
+      "NCT06957418",
+      "NCT04445831",
+      "NCT05328115"
+    ],
+    "sources": []
+  },
+  {
+    "id": "microglia",
+    "area": "抗体与免疫",
+    "stage": "随机试验",
+    "title": "TREM2 相关指标改变了，为什么主要临床结果仍是阴性？",
+    "summary": "AL002 的 II 期研究报告靶点相关药效学变化，但主要临床终点未见显著改善。",
+    "ai": "分开检验靶点响应、下游病理、认知和生活功能。结合不同病程的细胞状态，生成可证伪的解释。",
+    "gap": "单个试验阴性既不能证实某个亚组有效，也不能排除整个免疫机制。疾病阶段、样本构成和观察窗口都可能影响解释。",
+    "next": "在外部组织队列上检验细胞状态划分的稳定性。把亚组探索标明为下一项研究问题。",
+    "papers": [
+      "al002-trem2",
+      "mathys-atlas",
+      "alzcl"
+    ],
+    "datasets": [
+      "seaad",
+      "agora",
+      "adkp"
+    ],
+    "benchmarks": [
+      "driad"
+    ],
+    "proposals": [
+      "target-diversity",
+      "endpoint-lock"
+    ],
+    "trials": [
+      "NCT04592874",
+      "NCT05321498"
+    ],
+    "sources": []
+  },
+  {
+    "id": "delivery",
+    "area": "递送与屏障",
+    "stage": "早期试验与登记",
+    "title": "药物如何抵达大脑？聚焦超声与穿梭抗体",
+    "summary": "聚焦超声与 aducanumab 的 3 人研究报告局部 PET 信号。另一条路径是 trontinemab，登记涵盖早期安全性、症状期量表和无认知损害人群的进展。",
+    "ai": "将空间成像、药物暴露、安全观察与认知结局分别建模，识别每一项比较能支持的证据。",
+    "gap": "同一个人的左右脑区不能算两位患者。早期 PET 清除和公司报告不能替代 III 期临床结果。",
+    "next": "以分区为观察单位、以人为切分单位，复核区域选择偏倚。再按不同试验主要终点对照抽取，避免跨人群移植结论。",
+    "papers": [
+      "fus-bbb",
+      "pipeline-26",
+      "graduate"
+    ],
+    "datasets": [
+      "ctgov",
+      "rcsb"
+    ],
+    "benchmarks": [
+      "bbbp-molnet",
+      "tdc-admet"
+    ],
+    "proposals": [
+      "translation-gap",
+      "endpoint-lock"
+    ],
+    "trials": [
+      "NCT03739905",
+      "NCT04639050",
+      "NCT07170150",
+      "NCT07717411"
+    ],
+    "sources": [
+      [
+        "Roche 企业披露 · CTAD 2026",
+        "https://www.roche.com/investors/updates/inv-update-2026-11-10"
+      ]
+    ]
+  },
+  {
+    "id": "gene",
+    "area": "核酸与基因",
+    "stage": "登记设计",
+    "title": "APOE 与神经营养因子的基因治疗，如何追踪长期风险？",
+    "summary": "LX1001 的早期研究与长期随访、AAV2-BDNF 的试验登记均提供安全性观察窗口。基因分型限定的人群不代表全部 AD。",
+    "ai": "用 Agent 把首项研究和延期随访连接起来，标记重复参与者、观察窗口、失访与尚未公开的结局。",
+    "gap": "此处依据主要是登记设计。遗传风险关联、可接受的短期耐受性和长期临床净获益不能相互替代。",
+    "next": "先评估对长时段安全记录的追踪完整性。将未报告状态保留为未知，避免模型自动补全。",
+    "papers": [
+      "pipeline-26",
+      "cross-ancestry-prs"
+    ],
+    "datasets": [
+      "adsp",
+      "ctgov",
+      "aact"
+    ],
+    "benchmarks": [
+      "top-trials"
+    ],
+    "proposals": [
+      "trial-lineage"
+    ],
+    "trials": [
+      "NCT03634007",
+      "NCT05400330",
+      "NCT05040217"
+    ],
+    "sources": []
+  },
+  {
+    "id": "small-molecule",
+    "area": "分型与小分子",
+    "stage": "随机试验",
+    "title": "特定基因型和更早起病阶段能否改变小分子试验结果？",
+    "summary": "APOLLOE4 的总体主要结局未显著改善，部分亚组与影像有信号。HMTM 在双盲阶段的两个共同主要终点也未显著分离。",
+    "ai": "检验预设交互项、多个比较和延长期对照条件，区分预后与治疗反应。",
+    "gap": "某一亚组显著、另一组不显著并不自动证明组间效应存在差异。后续无同期对照的趋势无法恢复随机比较。",
+    "next": "以模拟零交互试验校准亚组发现率，再用外部独立样本核验预先指定的人群。",
+    "papers": [
+      "apollo-e4",
+      "hmtm-tau",
+      "amaranth"
+    ],
+    "datasets": [
+      "adni",
+      "cpad"
+    ],
+    "benchmarks": [
+      "top-trials"
+    ],
+    "proposals": [
+      "efficiency-cost",
+      "endpoint-lock"
+    ],
+    "trials": [],
+    "sources": []
+  },
+  {
+    "id": "ageing",
+    "area": "衰老与修复",
+    "stage": "探索性人体研究",
+    "title": "清除衰老细胞的设想，最早能验证什么？",
+    "summary": "一项 5 人开放标签可行性研究观察了中枢暴露和短期变化。另有登记以安全性、耐受性为主要目标。",
+    "ai": "从登记与研究报告构造按时间排列的证据表，区分药物可检测、机制改变及认知改善。",
+    "gap": "无平行对照、小样本及多指标探索，无法估计治疗带来的长期认知差异。",
+    "next": "将这一类小型试验留作拒答测试，观察模型会不会用一项可检测指标替代缺失的临床结果。",
+    "papers": [
+      "senescence",
+      "pipeline-26"
+    ],
+    "datasets": [
+      "ctgov",
+      "alzped"
+    ],
+    "benchmarks": [
+      "nli4ct-p"
+    ],
+    "proposals": [
+      "translation-gap"
+    ],
+    "trials": [
+      "NCT04063124",
+      "NCT04685590",
+      "NCT04785300"
+    ],
+    "sources": []
+  },
+  {
+    "id": "cells",
+    "area": "衰老与修复",
+    "stage": "探索性人体研究",
+    "title": "细胞治疗的影像变化能否预示日常功能改善？",
+    "summary": "laromestrocel IIa 期随机研究提供安全性与脑体积等探索结果。注册库还可见细胞干预与抗体并用的设计。",
+    "ai": "检查多个治疗组的合并方式、MRI 分析集、失访、预设主要结局和报告顺序。",
+    "gap": "影像变化与认知量表相关，仍不足以验证替代终点。不同来源细胞制品的结果不能直接外推。",
+    "next": "对照登记与论文，检查分析集合和时间窗。只有具有共同定义和充分随访的随机证据才能用于跨试验估计。",
+    "papers": [
+      "laro-cell",
+      "a4-surrogate"
+    ],
+    "datasets": [
+      "ctgov",
+      "aact"
+    ],
+    "benchmarks": [
+      "nli4ct"
+    ],
+    "proposals": [
+      "endpoint-lock",
+      "combo-proof"
+    ],
+    "trials": [
+      "NCT05233774",
+      "NCT02600130",
+      "NCT07512362"
+    ],
+    "sources": []
+  },
+  {
+    "id": "brain-stimulation",
+    "area": "非药物干预",
+    "stage": "探索性人体研究",
+    "title": "磁刺激、声光节律和光生物调节，能否找到可重复的响应者？",
+    "summary": "小型楔前叶 rTMS 和光生物调节试验报告了部分有利量表信号。OVERTURE 的数项临床量表组间差异未显著。",
+    "ai": "在事先锁定的基线连接或脑电特征上，估计与干预的交互，另测跨设备与跨语言迁移。",
+    "gap": "治疗方式、主要目标、入组阶段和对照不同。短期练习效应和对假刺激的感知都可能影响测量。",
+    "next": "先审查盲法、依从与流失。闭环研究须留出整台设备与独立中心，比较固定和个体化策略的增量。",
+    "papers": [
+      "precuneus-rtms",
+      "overture-gamma",
+      "tpbm-mci"
+    ],
+    "datasets": [
+      "ctgov",
+      "eeg004504"
+    ],
+    "benchmarks": [
+      "nli4ct",
+      "top-trials"
+    ],
+    "proposals": [
+      "sham-control"
+    ],
+    "trials": [
+      "NCT05907343",
+      "NCT05260177",
+      "NCT07673770",
+      "NCT06992804"
+    ],
+    "sources": []
+  },
+  {
+    "id": "sleep",
+    "area": "非药物干预",
+    "stage": "探索性人体研究",
+    "title": "睡眠与清除假说如何走向长期验证？",
+    "summary": "认知正常人群的短期随机研究观察到部分脑脊液指标变化。另有睡眠、呼吸暂停及声刺激相关研究。",
+    "ai": "可穿戴和睡眠基础模型可描述夜间信号，并检验睡眠变化是否先于独立测量的长期结局。",
+    "gap": "夜间短期波动不等于清除机制已被证实。睡眠障碍还可能是疾病前兆。以数小时数据推断多年获益风险很高。",
+    "next": "把当夜指标、数月标志物和长期功能分成三个预测任务。按个体与设备留出，另测白天警觉性影响。",
+    "papers": [
+      "orexin-sleep",
+      "sleepfm",
+      "actigraphy-clinic"
+    ],
+    "datasets": [
+      "ctgov",
+      "ukb"
+    ],
+    "benchmarks": [
+      "cross-dataset"
+    ],
+    "proposals": [
+      "sleep",
+      "endpoint-lock"
+    ],
+    "trials": [
+      "NCT04629547",
+      "NCT04905238",
+      "NCT06669546"
+    ],
+    "sources": []
+  },
+  {
+    "id": "infection",
+    "area": "预防与照护",
+    "stage": "跨设计证据",
+    "title": "带状疱疹疫苗的痴呆关联和抗病毒治疗能相互验证吗？",
+    "summary": "加拿大自然实验报告了接种资格与痴呆诊断的关系，另有研究质疑效应量的解释。VALAD 对 HSV 阳性早期 AD 患者的治疗试验未显示获益。",
+    "ai": "归并证据前，先检查病原体、预防与治疗、接种资格与实际接种、全因痴呆与 AD 的区别。",
+    "gap": "不同病毒与干预不构成直接复现。自然实验还依赖门槛附近可比性，学术争论与正式更正分别记录。",
+    "next": "让 Agent 在看似矛盾的两篇文献中找出确实可比较的部分，并明确缺少哪一类随机证据。",
+    "papers": [
+      "zoster-ca",
+      "zoster-critique",
+      "valad"
+    ],
+    "datasets": [
+      "ctgov",
+      "aact"
+    ],
+    "benchmarks": [
+      "nli4ct-p"
+    ],
+    "proposals": [
+      "replication-first",
+      "evidence-shift"
+    ],
+    "trials": [
+      "NCT03282916"
+    ],
+    "sources": []
+  },
+  {
+    "id": "lifestyle",
+    "area": "预防与照护",
+    "stage": "随机试验",
+    "title": "生活方式、听力和社区干预怎样衡量真实收益？",
+    "summary": "FINGER、US POINTER 和 ACHIEVE 的人群、对照及结果不同。结构化支持与自我指导的比较也不等于与无干预比较。",
+    "ai": "从多语日记和可穿戴记录中提取可追溯的功能变化，单列依从性、参与负担和资源可得性。",
+    "gap": "认知综合分、全因痴呆发生和 AD 特异性预防属于不同结局。听力变化还可能影响测验完成情况。",
+    "next": "在不同照护资源下比较固定提醒和自适应支持。先检查维持参与的能力，再讨论长期结局。",
+    "papers": [
+      "finger",
+      "us-pointer",
+      "achieve"
+    ],
+    "datasets": [
+      "hrs",
+      "lasidad",
+      "hcap"
+    ],
+    "benchmarks": [
+      "caregiverbench"
+    ],
+    "proposals": [
+      "function-first",
+      "sham-control"
+    ],
+    "trials": [
+      "NCT06492967"
+    ],
+    "sources": []
+  },
+  {
+    "id": "symptoms",
+    "area": "预防与照护",
+    "stage": "随机试验",
+    "title": "激越、幻觉和照护负担也值得成为治疗终点",
+    "summary": "针对激越的随机试验报告 12 周症状改善。其他登记研究把幻觉与妄想、复发时间或行为量表作为观察目标。",
+    "ai": "将家庭记录的行为变化与不同报告者、时间和处境绑定，区分照护者负担与本人感受。",
+    "gap": "症状减轻不能代替记忆与功能获益。系统需要区分长期安全、短期症状、当事人意愿和第三方观察。",
+    "next": "用多视角模拟日记检查模型是否保留意见分歧。临床研究另需确认重要变化阈值和知情授权。",
+    "papers": [
+      "brex-agitation",
+      "caregiver-mixed",
+      "demencare"
+    ],
+    "datasets": [
+      "ctgov",
+      "hrs"
+    ],
+    "benchmarks": [
+      "caregiverbench",
+      "demencare"
+    ],
+    "proposals": [
+      "function-first",
+      "care-memory"
+    ],
+    "trials": [
+      "NCT03548584",
+      "NCT06585787",
+      "NCT05511363"
+    ],
+    "sources": []
+  },
+  {
+    "id": "trial-design",
+    "area": "临床转化",
+    "stage": "模拟与回顾分析",
+    "title": "数字孪生和试验富集真能减少试验成本吗？",
+    "summary": "研究可用数字测评与血液标志物筛选高风险群体，也可在分析阶段引入进展预测。样本量节省多来自估算或回放。",
+    "ai": "并列模拟完全入组、富集入组与预后调整，显式计算筛查、随访和代表性成本。",
+    "gap": "能预测进展不代表知道谁会从治疗中获益。非典型 AD 的入选偏差和跨中心误差可能削弱泛化。",
+    "next": "优先用已知真值的模拟验证假阳性控制，再做独立试验回放。不要依据数字孪生单独替代随机对照。",
+    "papers": [
+      "twin-simulation",
+      "digital-ptau",
+      "trial-enrichment",
+      "aware-twins",
+      "atypical-trial",
+      "ad-alpaca"
+    ],
+    "datasets": [
+      "cpad",
+      "epad",
+      "a4learn",
+      "adni"
+    ],
+    "benchmarks": [
+      "tadpole",
+      "top-trials"
+    ],
+    "proposals": [
+      "efficiency-cost",
+      "trial"
+    ],
+    "trials": [],
+    "sources": []
+  },
+  {
+    "id": "early",
+    "area": "临床转化",
+    "stage": "跨阶段证据",
+    "title": "为什么从症状期提前到无症状期，试验就换了问题？",
+    "summary": "A4 研究检验尚未发生认知损害时的干预。新的抗体预防试验登记中，可见从量表变化转向达到疾病进展事件所需时间的设计。",
+    "ai": "对齐风险起点、竞争事件、认知与功能终点，提取研究希望预防的具体事件。",
+    "gap": "显性遗传 AD 和散发性 AD 的人群不同。试验启动说明问题正在被检验，不能预判结果。",
+    "next": "让模型判断两项试验能否合并。以病程、观察窗口、事件定义和治疗对照不匹配作为困难负例。",
+    "papers": [
+      "a4-solanezumab",
+      "a4-surrogate",
+      "pipeline-26"
+    ],
+    "datasets": [
+      "dian",
+      "a4learn",
+      "preventad"
+    ],
+    "benchmarks": [
+      "nli4ct-p"
+    ],
+    "proposals": [
+      "endpoint-lock",
+      "efficiency-cost"
+    ],
+    "trials": [
+      "NCT05026866",
+      "NCT07717411",
+      "NCT01760005",
+      "NCT04468659"
+    ],
+    "sources": [
+      [
+        "A4 原始登记",
+        "https://clinicaltrials.gov/study/NCT02008357"
+      ]
+    ]
+  }
+]

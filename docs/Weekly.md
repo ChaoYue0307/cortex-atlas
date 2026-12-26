@@ -34,3 +34,10 @@ python3 tools/release.py
 - 单独检查新增来源、交叉引用、试答和移动端布局。验证 ZIP 与 Git bundle 的清单及文件内容一致。公开内容限 release.py 中列明的文件。不得上传授权凭证、托管配置、缓存、临时审查目录、受限原始数据或患者资料。
 - 将核实的修改以一次提交写入指定公开仓库的默认分支，保留他人工作。如分支受保护，按仓库要求走 PR 并说明状态。禁止强制推送。将同一份源文件和打包产物发布到原站点，保持现有可见性。仓库与站点无法作为一个事务更新，分别读回核对。
 - 从线上读取 `manifest.json` 和变动页面，按源文件 SHA-256 或 Git blob ID 核对仓库及下载内容。检查站点的 GitHub 入口和仓库中的回链。任一端失败时报告已完成端与缺口。下次先恢复同步，再处理当周增量。无权写入时保留已核实的工作，避免覆盖未对齐的独立修改。
+
+## 药物发现与干预研究
+
+- 每轮额外检索 AD 结合 drug discovery、drug repurposing、target prioritization、generative model、language model、agent、trial enrichment、ARIA、antisense、blood-brain barrier、neuromodulation、cognitive decline 等组合。检索 AD 专病数据库、试验登记及期刊，不把企业摘要或会议快讯标为同行评议原始论文。关注未达主要终点、终止原因、发表版取代预印本和正式更正。
+- 同时按 [登记规则](Registry.md) 用独立空目录运行 `python3 tools/trials.py --output "$trial_dir"`，其中 trial_dir 先用 mktemp -d 创建。对照处理时间、NCT 唯一性和完整性。特别复查主题关联登记的主要终点、分期、状态、结果发布以及方案与论文是否一致。数据端不可达时保留旧快照，明确哪些部分核实失败。
+- 沿用 `dist/data/therapy.json` 中的稳定 ID，将新研究连接回干预方向、相近反例、数据资源和可证伪实验。重点区分计算、体外、动物、观察、随机试验、探索性亚组与监管信息。研究结论不得超出实际病程、访视窗及终点。当原文变化影响评测题时复核 txpilot/cases.json，注明变更并更新评测版本。
+- 更新登记后同步 README、Registry、Methods 及变更记录，运行 derive.py 后增做 `node --check dist/therapy.js` 和 `python3 -B -m unittest discover -s txpilot`，然后按上述流程发布。合并前确认 GitHub 默认分支和网站当前公开文件一致，排除原始审查缓存及发布配置。
