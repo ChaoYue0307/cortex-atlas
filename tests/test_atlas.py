@@ -53,6 +53,13 @@ class AtlasTest(unittest.TestCase):
             self.assertNotRegex(title,r'(?i)^(retracted:|withdrawn:|retraction notice)')
             ix.add(doi or url)
             self.assertTrue(set(queries)<=s['counts'].keys())
+    def test_candidate_holds(self):
+        holds=d['search'].get('holds',[])
+        rows=[r for r in d['candidates'] if any(x['doi']==r[3] or r[4].endswith('/MED/'+x['pmid']) for x in holds)]
+        self.assertEqual(len(rows),len(holds))
+        self.assertFalse({x['pmid'] for x in holds} & {p.get('pmid') for p in d['papers']})
+        self.assertFalse({x['doi'] for x in holds} & {p.get('doi') for p in d['papers']})
+
     def test_pilot(self):
         pilot=d['pilot']
         self.assertEqual(pilot['papers'],json.loads((root/'prototype/corpus.json').read_text(encoding='utf8'))['papers'])

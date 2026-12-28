@@ -41,3 +41,5 @@ python3 tools/release.py
 - 同时按 [登记规则](Registry.md) 用独立空目录运行 `python3 tools/trials.py --output "$trial_dir"`，其中 trial_dir 先用 mktemp -d 创建。对照处理时间、NCT 唯一性和完整性。特别复查主题关联登记的主要终点、分期、状态、结果发布以及方案与论文是否一致。数据端不可达时保留旧快照，明确哪些部分核实失败。
 - 沿用 `dist/data/therapy.json` 中的稳定 ID，将新研究连接回干预方向、相近反例、数据资源和可证伪实验。重点区分计算、体外、动物、观察、随机试验、探索性亚组与监管信息。研究结论不得超出实际病程、访视窗及终点。当原文变化影响评测题时复核 txpilot/cases.json，注明变更并更新评测版本。
 - 更新登记后同步 README、Registry、Methods 及变更记录，运行 derive.py 后增做 `node --check dist/therapy.js` 和 `python3 -B -m unittest discover -s txpilot`，然后按上述流程发布。合并前确认 GitHub 默认分支和网站当前公开文件一致，排除原始审查缓存及发布配置。
+
+若候选快照因限流而保留，先核对 search.json 的 holds，离线分析也要排除对应 DOI 或 PMID。恢复全量检索后，确认历史暂停记录已在采集阶段过滤或逐条复核解除，再更新检索日期和总数。复查 PubMed 43149471 的日期及 NCT02547818 的揭盲前方案，未解决前保留原有说明。

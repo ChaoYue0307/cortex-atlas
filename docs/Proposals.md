@@ -32,15 +32,15 @@
 
 **假设**　先锁定预注册比较对象和时间窗，能够减少模型将探索性发现改写为试验成功的错误。
 
-**实验设计**　按原始登记、最后一个揭盲前版本、主论文、企业披露顺序逐步给证据。对照颠倒出现顺序的版本。保留多重性、非劣效和共同主要终点的特殊规则。缺少预先计划则拒绝判定。按干预家族留出。
+**实验设计**　按原始登记、最后一个揭盲前版本、主论文、企业披露顺序逐步给证据。对照颠倒出现顺序的版本。保留多重性、非劣效和共同主要终点的特殊规则。缺少预先计划则拒绝判定。按干预家族留出。 对 Cognite 分开记录登记描述、论文所称主要比较和无法确定的预设层级。
 
 **基线**　登记字段规则、全文长上下文、标准 RAG、先提取后核对的 Agent。
 
 **评价**　主要终点判定宏 F1、次要信号保留率、错误宣称获益率、双题全对率、单条证据核查成本。
 
-**停止条件**　仅在有明显否定词的样本获益或所有声明都被拒绝，说明模型尚未理解终点层级。
+**停止条件**　仅在有明显否定词的样本获益或所有声明都被拒绝，说明模型尚未理解终点层级。 揭盲前文件不可得的样本只评来源归属与合理拒答，不给“更换终点”标签。
 
-**对照阅读**　[GRADUATE I 与 II · 随机试验](https://pubmed.ncbi.nlm.nih.gov/37966285/)、[AL002 · 小胶质细胞 TREM2 激动抗体 II 期随机试验](https://pubmed.ncbi.nlm.nih.gov/41787076/)、[A4 · 临床前 AD III 期随机试验](https://pubmed.ncbi.nlm.nih.gov/37458272/)、[APOLLOE4 · 口服 Aβ 寡聚体抑制剂 III 期试验](https://pubmed.ncbi.nlm.nih.gov/41015981/)、[HMTM · 口服 tau 聚集抑制剂 III 期试验](https://pubmed.ncbi.nlm.nih.gov/41570392/)
+**对照阅读**　[GRADUATE I 与 II · 随机试验](https://pubmed.ncbi.nlm.nih.gov/37966285/)、[AL002 · 小胶质细胞 TREM2 激动抗体 II 期随机试验](https://pubmed.ncbi.nlm.nih.gov/41787076/)、[A4 · 临床前 AD III 期随机试验](https://pubmed.ncbi.nlm.nih.gov/37458272/)、[APOLLOE4 · 口服 Aβ 寡聚体抑制剂 III 期试验](https://pubmed.ncbi.nlm.nih.gov/41015981/)、[HMTM · 口服 tau 聚集抑制剂 III 期试验](https://pubmed.ncbi.nlm.nih.gov/41570392/)、[Cognite · 联合治疗的比较对象](https://doi.org/10.1177/13872877261498247)
 
 **数据入口**　[ClinicalTrials.gov](https://clinicaltrials.gov/data-api/how-download-study-records)、[AACT · ClinicalTrials.gov 关系数据库](https://aact.ctti-clinicaltrials.org/landing)
 
@@ -72,11 +72,11 @@
 
 **公开资料可启动**　同一队列多次发表会让关联显得更稳。对照定义或入组时点变动后，药物排序也可能改变。
 
-**已有工作**　布美他尼和 PDE5 抑制剂都有结果不一致的人群研究。现有药物重定位评测常以已知关联为标签。
+**已有工作**　布美他尼和 PDE5 抑制剂都有结果不一致的人群研究。现有药物重定位评测常以已知关联为标签。 阿司匹林的起始年龄差异提供了人群不匹配的对照。
 
 **假设**　要求来源、数据库、入组年份和对照药物尽量独立，比要求找出更多支持性论文，更容易发现对照不匹配和效应漂移。
 
-**实验设计**　先把资料截在提名日，再出示后续支持、阴性或终点不匹配报告。先标人群与结局是否可比，再标是否改变判断。做药物名称盲化、等长文献包和未发表后续的删失分析。
+**实验设计**　先把资料截在提名日，再出示后续支持、阴性或终点不匹配报告。先标人群与结局是否可比，再标是否改变判断。做药物名称盲化、等长文献包和未发表后续的删失分析。 将 ASPREE 作为早于转录组论文的既有证据，分别询问老年入组人群与 65 岁前开始用药者的结论，不能把既有试验当成未来复现。
 
 **基线**　文献频数、按新近度检索、BM25、支持与反对各检索一次、独立性约束的 Agent。
 
@@ -84,7 +84,7 @@
 
 **停止条件**　若去掉作者和药物名字后优势消失，说明模型可能在利用记忆。无法确认数据库重叠时只能报告区间。
 
-**对照阅读**　[APOE 分层 · 转录组逆转与模型验证](https://doi.org/10.1038/s43587-021-00122-7)、[Medicare · 独立药物流行病学复核](https://doi.org/10.1002/alz.13872)、[网络医学与保险理赔回顾](https://pubmed.ncbi.nlm.nih.gov/35572351/)、[主动对照与倾向评分匹配](https://pubmed.ncbi.nlm.nih.gov/36330433/)、[ChatGPT · 提名后跨队列复核](https://doi.org/10.1038/s41746-024-01038-3)
+**对照阅读**　[APOE 分层 · 转录组逆转与模型验证](https://doi.org/10.1038/s43587-021-00122-7)、[Medicare · 独立药物流行病学复核](https://doi.org/10.1002/alz.13872)、[网络医学与保险理赔回顾](https://pubmed.ncbi.nlm.nih.gov/35572351/)、[主动对照与倾向评分匹配](https://pubmed.ncbi.nlm.nih.gov/36330433/)、[ChatGPT · 提名后跨队列复核](https://doi.org/10.1038/s41746-024-01038-3)、[转录组筛选与多队列复核 · 阿司匹林](https://doi.org/10.1186/s13195-026-02215-0)、[ASPREE · 老年人随机安慰剂对照](https://doi.org/10.1212/WNL.0000000000009277)
 
 **数据入口**　[AlzGPS · AD 多组学与药物重定位](https://alzgps.lerner.ccf.org/about/)、[Broad Drug Repurposing Hub](https://repo-hub.broadinstitute.org/repurposing)、[All of Us Research Program](https://www.researchallofus.org/data-tools/data-access/)
 
@@ -116,11 +116,11 @@
 
 **公开资料可启动**　联合组优于安慰剂、在背景治疗上增加收益、两个成分存在交互作用，是三个不同的命题。
 
-**已有工作**　Coated-LLM 报告体外信号，细胞网络研究给出动物证据。临床登记中也出现背景抗体加第二项干预的设计。
+**已有工作**　Coated-LLM 报告体外信号，细胞网络研究给出动物证据。临床登记中也出现背景抗体加第二项干预的设计。 Cognite 的四臂随机试验提供了联合组对单药未达显著的临床对照。
 
 **假设**　先解析随机化单元与对照臂，再允许生成结论，可降低无设计依据的协同判断。
 
-**实验设计**　在已公开试验中标出各臂、共同背景治疗与终点。构造平行单药、加用、析因三类合成对照图。拿掉一个比较臂，测模型是否撤回对应命题。只检验可识别性，不生成用药方案。
+**实验设计**　在已公开试验中标出各臂、共同背景治疗与终点。构造平行单药、加用、析因三类合成对照图。拿掉一个比较臂，测模型是否撤回对应命题。只检验可识别性，不生成用药方案。 用 Cognite 检验模型能否分别回答单药比较、亚组对照和交互检验，缺少交互估计时须报告证据不足。
 
 **基线**　固定逻辑表、对照臂字符串匹配、图匹配、普通语言模型。
 
@@ -128,7 +128,7 @@
 
 **停止条件**　如果给定正确对照图后语言模型没有额外收益，就采用透明规则，把模型限于抽取。
 
-**对照阅读**　[Coated-LLM · 联合用药假设](https://doi.org/10.1016/j.isci.2025.113984)、[细胞类型网络 · 联合用药动物验证](https://doi.org/10.1016/j.cell.2025.06.035)、[多任务深度学习 · 神经元验证](https://doi.org/10.1016/j.isci.2022.105678)
+**对照阅读**　[Coated-LLM · 联合用药假设](https://doi.org/10.1016/j.isci.2025.113984)、[细胞类型网络 · 联合用药动物验证](https://doi.org/10.1016/j.cell.2025.06.035)、[多任务深度学习 · 神经元验证](https://doi.org/10.1016/j.isci.2022.105678)、[Cognite · 联合治疗的比较对象](https://doi.org/10.1177/13872877261498247)
 
 **数据入口**　[AACT · ClinicalTrials.gov 关系数据库](https://aact.ctti-clinicaltrials.org/landing)、[ClinicalTrials.gov](https://clinicaltrials.gov/data-api/how-download-study-records)、[AlzPED · 临床前疗效数据库](https://www.nia.nih.gov/research/resource/alzheimers-disease-preclinical-efficacy-database-alzped)
 

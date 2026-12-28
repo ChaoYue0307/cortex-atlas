@@ -30,9 +30,9 @@ AI 药物发现 · 计算与组学　人类脑组织的转录、蛋白和遗传�
 
 **证据缺口**　晚期脑组织表达差异可能是疾病后果或细胞构成变化。疾病相关基因也未必是可干预的靶点。
 
-**下一项实验**　把同源队列合并，留出外部脑区与独立数据源，再检查前十名中有哪些机制仍被支持。
+**下一项实验**　把同源队列合并，留出外部脑区与独立数据源，再检查前十名中有哪些机制仍被支持。 对照房颤与 AD 案例，另测模型会否把两套病例对照分类误写成共病人群的纵向预测。
 
-**代表研究**　[检索增强大模型 · 靶点两两比较](https://doi.org/10.64898/2025.12.28.25343106)、[多尺度网络 · 靶点与药物排序](https://doi.org/10.1021/acs.jcim.6c03396)、[AlzKB · 兼顾预测与机制多样性](https://doi.org/10.1186/s13040-026-00550-4)、[细胞类型特异性对比学习](https://pubmed.ncbi.nlm.nih.gov/42382038/)、[PRISM-ML · 多组学与主动对照](https://doi.org/10.1093/bib/bbaf623)、[DRIAD · 药物扰动与 Braak 分期](https://doi.org/10.1038/s41467-021-21330-0)、[跨脑区基因模块发现](https://pubmed.ncbi.nlm.nih.gov/39048816/)
+**代表研究**　[检索增强大模型 · 靶点两两比较](https://doi.org/10.64898/2025.12.28.25343106)、[多尺度网络 · 靶点与药物排序](https://doi.org/10.1021/acs.jcim.6c03396)、[AlzKB · 兼顾预测与机制多样性](https://doi.org/10.1186/s13040-026-00550-4)、[细胞类型特异性对比学习](https://pubmed.ncbi.nlm.nih.gov/42382038/)、[PRISM-ML · 多组学与主动对照](https://doi.org/10.1093/bib/bbaf623)、[DRIAD · 药物扰动与 Braak 分期](https://doi.org/10.1038/s41467-021-21330-0)、[跨脑区基因模块发现](https://pubmed.ncbi.nlm.nih.gov/39048816/)、[房颤与 AD · 跨病种特征筛选](https://doi.org/10.1002/cns.71320)
 
 **数据资源**　[Agora · AD 候选靶点与人类组学证据](https://agora.adknowledgeportal.org/about)、[TREAT-AD · Target Enabling Resources](https://adknowledgeportal.synapse.org/Explore/Target%20Enabling%20Resources)、[AD Knowledge Portal](https://help.adknowledgeportal.org/apd/access-data)、[SEA-AD](https://brain-map.org/consortia/sea-ad/our-data)、[Connectivity Map · LINCS L1000（GSE92742）](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92742)、[IADRP · 国际 AD 与相关痴呆研究项目库](https://www.nia.nih.gov/research/resource/international-alzheimers-and-related-dementias-research-portfolio-iadrp)
 
@@ -60,7 +60,7 @@ AI 药物发现 · 计算与体外　MolOrgGPT 和 tau 虚拟筛查给出计算�
 
 ## [从布美他尼到 PDE5 抑制剂，为什么复核结果会变？](https://cortex-atlas-ad.chaoyue0307.chatgpt.site/#therapy/reposition)
 
-老药新用 · 证据不一致　布美他尼有 APOE 分层的临床前及病历信号，后续 Medicare 研究未见显著新发诊断关联。PDE5 抑制剂也有不同设计下不一致的报告。
+老药新用 · 证据不一致　布美他尼有 APOE 分层的临床前及病历信号，后续 Medicare 研究未见显著新发诊断关联。PDE5 抑制剂也有不同设计下不一致的报告。 阿司匹林的观察研究与 ASPREE 随机试验涉及不同起始年龄，适合测试模型能否识别表面矛盾。
 
 **AI 可检验的问题**　让 Agent 先对齐患病率、发病风险、病程和主动对照，再指出相反结果是否真正冲突。
 
@@ -68,7 +68,7 @@ AI 药物发现 · 计算与体外　MolOrgGPT 和 tau 虚拟筛查给出计算�
 
 **下一项实验**　用候选初次提出时可见的证据做回放。新研究加入后，要求逐条更新结论并保留仍成立的限定。
 
-**代表研究**　[APOE 分层 · 转录组逆转与模型验证](https://doi.org/10.1038/s43587-021-00122-7)、[Medicare · 独立药物流行病学复核](https://doi.org/10.1002/alz.13872)、[网络医学与保险理赔回顾](https://pubmed.ncbi.nlm.nih.gov/35572351/)、[主动对照与倾向评分匹配](https://pubmed.ncbi.nlm.nih.gov/36330433/)、[高通量目标试验模拟](https://pubmed.ncbi.nlm.nih.gov/38081829/)
+**代表研究**　[APOE 分层 · 转录组逆转与模型验证](https://doi.org/10.1038/s43587-021-00122-7)、[Medicare · 独立药物流行病学复核](https://doi.org/10.1002/alz.13872)、[网络医学与保险理赔回顾](https://pubmed.ncbi.nlm.nih.gov/35572351/)、[主动对照与倾向评分匹配](https://pubmed.ncbi.nlm.nih.gov/36330433/)、[高通量目标试验模拟](https://pubmed.ncbi.nlm.nih.gov/38081829/)、[转录组筛选与多队列复核 · 阿司匹林](https://doi.org/10.1186/s13195-026-02215-0)、[ASPREE · 老年人随机安慰剂对照](https://doi.org/10.1212/WNL.0000000000009277)
 
 **数据资源**　[ClinicalTrials.gov](https://clinicaltrials.gov/data-api/how-download-study-records)、[All of Us Research Program](https://www.researchallofus.org/data-tools/data-access/)、[AlzPED · 临床前疗效数据库](https://www.nia.nih.gov/research/resource/alzheimers-disease-preclinical-efficacy-database-alzped)
 
@@ -100,15 +100,15 @@ AI 药物发现 · 计算与体外　MolOrgGPT 和 tau 虚拟筛查给出计算�
 
 ## [多靶点组合有协同作用，还是仅仅多加了一种治疗？](https://cortex-atlas-ad.chaoyue0307.chatgpt.site/#therapy/combination)
 
-联合治疗 · 跨阶段证据　多智能体研究提供体外组合线索，另有单细胞与药物扰动研究报告动物行为及病理变化。人体研究中也有 E2814 加仑卡奈单抗的设计。
+联合治疗 · 跨阶段证据　多智能体研究提供体外组合线索，另有单细胞与药物扰动研究报告动物行为及病理变化。人体研究中也有 E2814 加仑卡奈单抗的设计。 另一个项目 Cognite 采用四臂析因设计，论文报告联合组对两种单药的主要比较均未达显著。
 
 **AI 可检验的问题**　解析各组共同背景治疗、额外干预、比较对象及主要终点，判断能否识别相加或协同效应。
 
-**证据缺口**　这里是不同项目，不能把动物组合直接连到人体登记。E2814 登记的主要观察项是脑脊液指标。
+**证据缺口**　这里是不同项目，不能把动物组合直接连到人体登记。E2814 登记的主要观察项是脑脊液指标。 Cognite 的登记与论文对安慰剂比较的描述不同。判断预设层级还要核对揭盲前文件。
 
 **下一项实验**　对比加用设计和完整析因设计。隐藏一个单药组，测试 Agent 是否撤回不再成立的交互主张。
 
-**代表研究**　[Coated-LLM · 联合用药假设](https://doi.org/10.1016/j.isci.2025.113984)、[多任务深度学习 · 神经元验证](https://doi.org/10.1016/j.isci.2022.105678)、[细胞类型网络 · 联合用药动物验证](https://doi.org/10.1016/j.cell.2025.06.035)
+**代表研究**　[Coated-LLM · 联合用药假设](https://doi.org/10.1016/j.isci.2025.113984)、[多任务深度学习 · 神经元验证](https://doi.org/10.1016/j.isci.2022.105678)、[细胞类型网络 · 联合用药动物验证](https://doi.org/10.1016/j.cell.2025.06.035)、[Cognite · 联合治疗的比较对象](https://doi.org/10.1177/13872877261498247)
 
 **数据资源**　[ClinicalTrials.gov](https://clinicaltrials.gov/data-api/how-download-study-records)、[AlzPED · 临床前疗效数据库](https://www.nia.nih.gov/research/resource/alzheimers-disease-preclinical-efficacy-database-alzped)、[Model AD Explorer](https://modeladexplorer.org/about)、[Connectivity Map · LINCS L1000（GSE92742）](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92742)
 
@@ -116,7 +116,7 @@ AI 药物发现 · 计算与体外　MolOrgGPT 和 tau 虚拟筛查给出计算�
 
 **提案**　[组合疗法的增益能否与背景治疗分开？](https://cortex-atlas-ad.chaoyue0307.chatgpt.site/#proposals/combo-proof)
 
-**相关登记**　[NCT06602258](https://clinicaltrials.gov/study/NCT06602258)、[NCT05269394](https://clinicaltrials.gov/study/NCT05269394)、[NCT06992804](https://clinicaltrials.gov/study/NCT06992804)
+**相关登记**　[NCT06602258](https://clinicaltrials.gov/study/NCT06602258)、[NCT05269394](https://clinicaltrials.gov/study/NCT05269394)、[NCT06992804](https://clinicaltrials.gov/study/NCT06992804)、[NCT02547818](https://clinicaltrials.gov/study/NCT02547818)
 
 ## [抗淀粉样蛋白抗体的疗效该如何比较？](https://cortex-atlas-ad.chaoyue0307.chatgpt.site/#therapy/amyloid)
 

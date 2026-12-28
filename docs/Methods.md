@@ -2,7 +2,7 @@
 
 ## 范围与选取
 
-本版使用 2026-12-27 作为检索日期上限。候选索引中最晚的首发日期是 2026-12-24。Europe PMC 四组题名摘要检索，另加 arXiv 两组题名限定检索。每组完整检索式、各组返回条数和排除统计见 [search.json](../dist/data/search.json)。按 DOI 小写字符串去重，没有 DOI 时按来源和记录号去重。arXiv 按去版本号的文章链接去重。未按题名强制合并预印本和期刊版，不可据此统计独立研究数。
+最近一次完整候选检索的日期上限为 2026-12-27。候选索引中最晚的首发日期是 2026-12-24。Europe PMC 四组题名摘要检索，另加 arXiv 两组题名限定检索。每组完整检索式、各组返回条数和排除统计见 [search.json](../dist/data/search.json)。按 DOI 小写字符串去重，没有 DOI 时按来源和记录号去重。arXiv 按去版本号的文章链接去重。未按题名强制合并预印本和期刊版，不可据此统计独立研究数。
 
 | 检索组 | 入口与范围 | 返回数 | 筛除 | 与此前记录合并 | 新增 |
 |---|---|---:|---:|---:|---:|
@@ -36,3 +36,13 @@
 - `candidates.json` 每行依次为日期、题名、期刊或来源、DOI、记录网址、粗类型、检索组数组。原始记录与题名版权归各来源。未收录论文全文或原文摘要。arXiv 数据来自 [arXiv API](https://info.arxiv.org/help/api/index.html)，感谢 arXiv 提供开放访问服务。另见 [Europe PMC API](https://europepmc.org/RestfulWebService)。
 - 运行 `python3 tools/harvest.py --output <空目录>` 暂存题录与差异，核对后用 `--apply <同一目录>` 更新。历史日期上限不会复原历史数据库。详见[每周核查流程](Weekly.md)。
 - 执行 `python3 tools/derive.py` 重建导出，运行两组单元测试，再运行 `python3 tools/release.py` 打包。核查后再发布，避免把机器命中直接升级为精选。
+
+## 候选快照复核
+
+2026-12-28 从 12 月 13 日起回查。Europe PMC 四组重新取全，依次返回 7,454、445、3,912 和 526 条。与原候选相比，多出一项 12 月 27 日入库的[房颤与 AD 研究](https://pubmed.ncbi.nlm.nih.gov/43242393/)，已独立复核进入精选。arXiv 全量查询遇到 HTTP 429，故不以部分结果覆盖上表或原始 candidates.json。单篇版本页检查不能代替完整检索。
+
+[EEG 原文](https://pubmed.ncbi.nlm.nih.gov/40359673/)关联的[通知](https://pubmed.ncbi.nlm.nih.gov/43234708/)于 12 月 23 日在线发表。通知标题明确使用 Retraction notice，[出版社向 Crossref 提交的关系](https://api.crossref.org/works/10.1016/j.compbiomed.2026.112175)与 PubMed 关联字段则标作勘误。本站暂停展示原文，不推断原因。该项不涉及精选、疗法引用或两套评测。
+
+**离线使用**　原始快照 10,243 条。使用前须按 [search.json](../dist/data/search.json) 的 holds 排除 DOI 或 MED 记录号匹配项，本次排除 1 条，可用 10,242 条。下一次完整检索由 harvest.py 直接过滤这篇原文。若出版方另有澄清，应复核过滤规则。
+
+**补充核查**　两套题所引文献按 PMID 回查。包括新增 Cognite 在内的 48 条专题登记，主要终点名称及时间窗、结果发布标志和更新日已与原库对照。Cognite 登记人数 620，论文摘要报告 619，修正意向治疗分析 594。登记与摘要的安慰剂比较层级仍待揭盲前资料解释。[LATTE](https://pubmed.ncbi.nlm.nih.gov/43149471/) 的出版方 [Crossref 卷期](https://api.crossref.org/works/10.1016/j.landig.2026.101034) 为 2026 年 12 月，PubMed 与 Europe PMC 显示 2027-09-17，暂缓纳入时间排序与精选。上述研究回补按原发表时间标记，不计作当周首发。

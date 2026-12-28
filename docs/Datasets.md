@@ -196,13 +196,15 @@
 
 **地区**　美国、加拿大
 
-**模态**　MRI、PET、Clinical、Cognition、CSF、Blood、Genetics
+**模态**　MRI、PET、Clinical、Cognition、CSF、Blood、Genetics、small RNA
 
-**用途**　把重复访视、认知量表、影像和体液指标按时间对齐，可预测临床转归或未来认知变化。
+**用途**　把重复访视、认知量表、影像和体液指标按时间对齐，可预测临床转归或未来认知变化。 ADNI 于 2026 年 12 月 18 日公告血浆小 RNA 测序数据和方法，可研究加入这一模态后的增量信息。
 
-**申请**　提交研究申请并签署使用协议
+**申请**　提交研究申请并签署使用协议。小 RNA 数据另见官方公告列出的 RNA 测序申请表，申请前核对可用批次和访问权限。
 
 **使用限制**　不同阶段的入组条件和测量项目会变。按人切分，并核对衍生表是否含未来信息。
+
+[补充资料](https://adni.loni.usc.edu/2026/)
 
 ## [NACC · UDS / NP](https://www.naccdata.org/data-request-process/)
 

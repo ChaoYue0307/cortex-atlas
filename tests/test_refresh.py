@@ -25,6 +25,11 @@ def stats(n):
 
 
 class TestRefresh(unittest.TestCase):
+    def test_linked_notice(self):
+        self.assertTrue(h.linked_hold('10.1016/J.COMPBIOMED.2025.110248',None))
+        self.assertTrue(h.linked_hold('',40359673))
+        self.assertFalse(h.linked_hold('10.1002/cns.71320','43242393'))
+
     def setUp(self):
         scratch=tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)

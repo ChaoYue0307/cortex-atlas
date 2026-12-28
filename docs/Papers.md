@@ -412,6 +412,38 @@ Nature Communications · 2025 · 研究 · 临床AD
 
 **解读边界**　事后亚组容易受多重比较影响。应在独立试验中预先指定分层规则和治疗交互检验。
 
+### [Integrated Multi-Omics Reveals a Shared Calcium-Immune Dysregulation Axis Linking Atrial Fibrillation and Alzheimer's Disease](https://doi.org/10.1002/cns.71320)
+
+CNS Neurosci Ther · 2026 · 研究 · 基础研究
+
+**房颤与 AD · 跨病种特征筛选**　研究分别分析房颤和 AD 的转录组，结合机器学习筛出 5 个核心基因，并在两种动物模型中检查蛋白变化。研究提供了可供跨病种验证的候选信号。
+
+**解读边界**　分开比较两种疾病与各自对照，不能回答房颤患者中谁会发生 AD。模型特征、动物结果或计算对接均不足以证明人体干预有效。线上日期按出版方登记的 12 月 26 日，Europe PMC 卷期首日为 12 月 1 日。
+
+### [A phase III trial of ALZT-OP1 (cromolyn + ibuprofen) in early Alzheimer's disease: Primary results and exploratory analyses by APOE4 genotype](https://doi.org/10.1177/13872877261498247)
+
+J Alzheimers Dis · 2026 · 研究 · 临床AD
+
+**Cognite · 联合治疗的比较对象**　这项四臂随机试验的论文报告 619 人，修正意向治疗分析纳入 594 人。第 72 周 CDR-SB 变化中，联合组与两种单药组的主要比较均未达显著。APOE4 非携带者中与安慰剂的探索性差异也未达显著（P = 0.0690）。
+
+**解读边界**　登记 NCT02547818 记载入组 620 人，主要结局描述还提到安慰剂。论文摘要将安慰剂对照列为次要或探索性比较。需查揭盲前方案、统计分析计划及人群流程，不能仅凭差异判断更换终点或把亚组信号解读为协同作用。
+
+### [Integrating genetically predicted transcriptomic signatures with longitudinal real-world data for drug repurposing in Alzheimer's disease](https://doi.org/10.1186/s13195-026-02215-0)
+
+Alzheimers Res Ther · 2026 · 研究 · 观察研究
+
+**转录组筛选与多队列复核 · 阿司匹林**　研究从转录组特征提名阿司匹林，在 Vanderbilt、All of Us 与保险理赔资料中，65 岁前开始使用与较低的新发 AD 风险相关。研究还报告了类器官中的通路变化。
+
+**解读边界**　用药适应证及健康行为可能造成混杂。这里没有随机分配，类器官也不测认知获益。与 ASPREE 比较时应先对齐起始年龄和结局。采用期刊版，早期同题研究 PMID 42183357 不另计独立复现。
+
+### [Randomized placebo-controlled trial of the effects of aspirin on dementia and cognitive decline](https://doi.org/10.1212/WNL.0000000000009277)
+
+Neurology · 2020 · 研究 · 预防研究
+
+**ASPREE · 老年人随机安慰剂对照**　19,114 人中位随访 4.7000 年。阿司匹林组和安慰剂组的临床很可能 AD 风险未见显著差异，风险比为 0.9600（95.00% CI 0.7400 至 1.2400），认知变化也相近。
+
+**解读边界**　受试者主要为 70 岁以上社区老人，美国部分少数族裔从 65 岁起纳入。该研究没有检验 65 岁前起始用药的假设。未见显著差异也不等于证明等效。
+
 ## 治疗安全
 
 ### [Artificial Intelligence Assistive Software Tool for Automated Detection and Quantification of Amyloid-Related Imaging Abnormalities](https://pubmed.ncbi.nlm.nih.gov/38345816/)

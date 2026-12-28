@@ -1,5 +1,45 @@
 [
   {
+    "date": "2026-12-28",
+    "title": "联合治疗的对照、老药新用与候选文献复核",
+    "summary": "新增和补录 4 篇精选，修订 3 项提案。Cognite 试验的联合组对两种单药均未达到主要目标。阿司匹林观察研究与 ASPREE 的起始年龄不同。房颤与 AD 的共同特征仍属研究线索。ADNI 补充血浆小 RNA 数据入口。",
+    "note": "一篇 EEG 候选论文的关联通知标题写明撤稿，索引关系仍标为勘误，已暂停展示。精选与两套试题均未引用。arXiv 接口限流，保留 12 月 27 日完整候选快照，10,243 条中可检索 10,242 条。ClinicalTrials.gov 处理日期仍为 12 月 22 日，2,205 条无变更。",
+    "links": [
+      [
+        "Cognite 论文",
+        "https://pubmed.ncbi.nlm.nih.gov/42920249/"
+      ],
+      [
+        "登记原页",
+        "https://clinicaltrials.gov/study/NCT02547818"
+      ],
+      [
+        "观察研究",
+        "https://doi.org/10.1186/s13195-026-02215-0"
+      ],
+      [
+        "ASPREE",
+        "https://pubmed.ncbi.nlm.nih.gov/32213642/"
+      ],
+      [
+        "跨病种研究",
+        "https://doi.org/10.1002/cns.71320"
+      ],
+      [
+        "ADNI 公告",
+        "https://adni.loni.usc.edu/2026/"
+      ],
+      [
+        "EEG 论文通知",
+        "https://doi.org/10.1016/j.compbiomed.2026.112175"
+      ],
+      [
+        "核查说明",
+        "https://github.com/ChaoYue0307/cortex-atlas/blob/main/docs/Methods.md"
+      ]
+    ]
+  },
+  {
     "date": "2026-12-27",
     "title": "药物发现、新疗法与临床试验",
     "summary": "新增 51 篇精选文献、16 项数据资源、11 项评测和 10 个提案。23 条研究路径连接药物提名、转化风险、临床对照和非药物干预。TrialScope-AD 提供 12 组临床证据判断题。",

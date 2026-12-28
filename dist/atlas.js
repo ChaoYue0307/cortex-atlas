@@ -45,7 +45,7 @@ function pick(t){
     papers:'包含大模型专题、传统机器学习、临床对照与研究规范。<a href="#methods">查看核查与更正说明</a>',
     datasets:'包含队列、语料、数据门户和挑战数据，部分来源重叠。条目提供申请入口，不分发受试者数据。',
     benchmarks:'包含历史挑战、论文中的评测方案与开发中的项目。年份按启动或发表时间标注，开放状态见详情。另可试答 <a href="#txpilot">TrialScope-AD</a> 和 <a href="#pilot">EvidenceShift-AD</a>。',
-    candidates:'自动检索的题录，可能包含弱相关结果与同一研究的不同版本。未经逐篇审核，不计入精选文献总数。<a href="#methods">检索与排除规则</a>',
+    candidates:(db.search.holds?.length?'因关联通知暂停展示 '+db.search.holds.length+' 条。<a href="#updates">查看说明</a>　':'')+'自动检索的题录，可能包含弱相关结果与同一研究的不同版本。未经逐篇审核，不计入精选文献总数。<a href="#methods">检索与排除规则</a>',
     proposals:'以下均为待验证的研究构想。<a href="#insights">阅读选题分析</a>　<a href="#pilot">试答 EvidenceShift-AD</a>'
   })[t]||'';
   if(db[t+'Error'])$('note').textContent='这个索引暂时未能载入，请刷新或切换至其他栏目。';
@@ -162,7 +162,8 @@ function methods(){
  part('如何选入精选文献','优先收录可追溯原始出处、有明确任务、代表性方法或重要反例的研究，并补入临床对照、综述与规范。专题包含基础模型、语言模型、智能体及其关键对照，是精选文献的子集。根据公开题录、摘要及可获取的原文整理，未逐篇复现实验。预印本按所引版本标识，后续发表状态可能变化。')+
  part('如何处理正式更正','以 PubMed、Europe PMC 关联记录及出版方通知为依据。研究设计描述的更正和作者单位的更正分别说明。缺少外测、样本有限或不同研究结果不一致，只提示解释范围。未见通知不代表不存在错误。')+
  refs('papers',db.papers.filter(x=>x.notices).map(x=>x.id),'已核到正式更正的精选条目')+
- '<h3>候选索引如何产生</h3><p>在 '+external('https://europepmc.org/RestfulWebService','Europe PMC')+' 与 '+external('https://info.arxiv.org/help/api/index.html','arXiv')+' 运行六组查询，按 DOI 去重，缺 DOI 时按来源记录标识去重。保留 '+fmt(s.total)+' 条题录，其中 '+fmt(s.focused)+' 条命中语言模型、对话或智能体相关检索式。最新记录日期为 '+esc(s.latest)+'。同一工作不同版本可能分别出现，结果也可能只是背景提及疾病。</p><p>按题录状态和标题筛除已识别的撤回、撤稿及通知类条目，另将可用 DOI 与 PMID 对照 '+external('https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/','Crossref / Retraction Watch')+'。检索与筛查有收录延迟，不能保证穷尽。原始检索和精选层存在重叠，不可相加。</p>'+
+ '<h3>候选索引如何产生</h3><p>在 '+external('https://europepmc.org/RestfulWebService','Europe PMC')+' 与 '+external('https://info.arxiv.org/help/api/index.html','arXiv')+' 运行六组查询，按 DOI 去重，缺 DOI 时按来源记录标识去重。完整快照含 '+fmt(s.total)+' 条题录，其中 '+fmt(s.focused)+' 条命中语言模型、对话或智能体相关检索式。最新记录日期为 '+esc(s.latest)+'。同一工作不同版本可能分别出现，结果也可能只是背景提及疾病。</p><p>按题录状态和标题筛除已识别的撤回、撤稿及通知类条目，另将可用 DOI 与 PMID 对照 '+external('https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/','Crossref / Retraction Watch')+'。检索与筛查有收录延迟，不能保证穷尽。原始检索和精选层存在重叠，不可相加。</p>'+
+ (s.holds||[]).map(x=>'<p class="notice">候选快照中 PMID '+esc(x.pmid)+' 已暂停展示。核查日 '+esc(x.checked)+'。'+external(x.notice,'出版通知')+'</p>').join('')+
  Object.entries(s.counts).map(([k,c])=>'<details><summary>'+esc(k)+' · 命中 '+fmt(c.hits)+'，新增 '+fmt(c.added)+'</summary><pre>'+esc(c.query)+'</pre><p>筛除 '+fmt(c.excluded)+' 条，合并 '+fmt(c.merged)+' 条。新增量按查询顺序计算。</p></details>').join('')+
  '<p class="meta">按标识去重的排除记录　'+Object.entries(s.exclusions).map(([k,n])=>esc(k)+' '+n).join(' · ')+'</p>'+
  part('引用、复用与数据授权','精选条目默认显示期刊或会议年，可能与在线首发年不同。基准既有正式挑战，也有单篇论文中的评测。队列、门户和挑战数据存在重叠，必须核对许可、伦理审批、访问资格和第三方模型使用限制。请勿将受限病历、影像或录音发送到未经批准的服务。')+
@@ -224,10 +225,13 @@ async function init(){
  $('stamp').textContent=db.updates[0].date;
  db.focus=db.papers.filter(x=>x.focus);
  db.trials=[];db.trials.length=db.trialStats.included;
- db.candidates=[];db.candidates.length=db.search.total;
+ db.candidates=[];const holds=db.search.holds||[];
+ db.candidates.length=db.search.total-holds.length;
  $('message').textContent='';
  const acceptRows=async()=>{
-  const rows=await fetchFile('candidates');
+  const raw=await fetchFile('candidates');
+  const rows=raw.filter(r=>!holds.some(x=>x.doi===r[3]||r[4]==='https://europepmc.org/article/MED/'+x.pmid));
+  if(rows.length!==db.search.total-holds.length)throw Error('Candidate snapshot mismatch');
   db.candidates=rows.map(([date,title,venue,doi,url,kind,queries],i)=>({id:encodeURIComponent(url.split('article/').pop().split('abs/').pop()),title,date,year:date.slice(0,4),venue,doi,url,kind,queries}));
  };
  const acceptTrials=async()=>{

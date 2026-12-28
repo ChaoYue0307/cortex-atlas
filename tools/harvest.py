@@ -14,6 +14,11 @@ queries={
 'lm':'(TITLE_ABS:alzheimer* OR TITLE_ABS:dementia) AND (TITLE_ABS:"large language model" OR TITLE_ABS:"large language models" OR TITLE_ABS:LLM OR TITLE_ABS:LLMs OR TITLE_ABS:ChatGPT OR TITLE_ABS:"foundation model" OR TITLE_ABS:"foundation models" OR TITLE_ABS:agentic OR TITLE_ABS:"multi-agent")',
 'extended':'TITLE_ABS:alzheimer* AND (TITLE_ABS:"neural networks" OR TITLE_ABS:"convolutional neural network" OR TITLE_ABS:"vision transformer" OR TITLE_ABS:"random forest" OR TITLE_ABS:"support vector machine" OR TITLE_ABS:"graph neural network" OR TITLE_ABS:"self-supervised learning" OR TITLE_ABS:"federated learning" OR TITLE_ABS:"representation learning" OR TITLE_ABS:"generative AI" OR TITLE_ABS:"reinforcement learning" OR TITLE_ABS:"multimodal learning" OR TITLE_ABS:"transfer learning" OR TITLE_ABS:"computer-aided diagnosis" OR TITLE_ABS:"computer vision")',
 'agent':'(TITLE_ABS:alzheimer* OR TITLE_ABS:dementia OR TITLE_ABS:"mild cognitive impairment") AND (TITLE_ABS:"generative AI" OR TITLE_ABS:"vision language model" OR TITLE_ABS:"generative artificial intelligence" OR TITLE_ABS:"retrieval augmented generation" OR TITLE_ABS:"GPT-4" OR TITLE_ABS:"conversational agent" OR TITLE_ABS:"AI agent" OR TITLE_ABS:"language model" OR TITLE_ABS:"language models" OR TITLE_ABS:"foundation model" OR TITLE_ABS:"multiagent" OR TITLE_ABS:"chatbot" OR TITLE_ABS:"AI agents")'}
+# A notice may be indexed as an erratum even when the publisher title says retraction.
+# PMID 43234708, https://doi.org/10.1016/j.compbiomed.2026.112175
+def linked_hold(doi, pmid):
+    return doi.lower() == '10.1016/j.compbiomed.2025.110248' or str(pmid) == '40359673'
+
 def harvest(name):
     q=queries[name]
     cursor=None
@@ -127,6 +132,7 @@ def collect(end, papers):
                 reason=None
                 if 'retracted publication' in typ or t.lower().startswith(('retracted:', 'withdrawn:')): reason='撤回或撤稿标记'
                 elif re.search('retraction|erratum|expression of concern|correction|corrigendum',typ) or re.match(r'((publisher|author) )?(retraction|withdrawal|expression of concern|correction|corrigendum|erratum)\b',t,re.I): reason='通知或勘误条目'
+                elif linked_hold(doi,r.get('pmid')):reason='关联通知暂停展示'
                 elif doi in flags or r.get('pmid') in flags:reason='需复核的外部通知'
                 elif not t or not dt or dt>end:reason='日期或字段'
                 add(name,[dt,t,clean(r.get('journalTitle')) or r['source'],doi,u,kind,[name]],reason)
